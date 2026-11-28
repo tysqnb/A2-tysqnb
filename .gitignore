@@ -1,0 +1,7 @@
+bin/
+out/
+*.class
+data/*.txt
+data/*.bak
+.idea/
+*.iml
