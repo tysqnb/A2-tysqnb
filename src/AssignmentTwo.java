@@ -34,6 +34,7 @@ public class AssignmentTwo {
      */
     public static void main(String[] args) {
         partOnePeople();
+        partTwoAttractions();
 
         System.out.println();
         System.out.println(DIVIDER);
@@ -105,6 +106,64 @@ public class AssignmentTwo {
         System.out.println();
         System.out.println("Two visitor objects for the same person compare equal: "
                 + new Visitor("4001", "Chloe Adams", 24).equals(visitorOne));
+    }
+
+    // ------------------------------------------------------------------
+    // Part 2: modelling the park's attractions
+    // ------------------------------------------------------------------
+
+    /**
+     * Creates rides, a show and a toilet, assigns and removes an operator, and
+     * has a member of staff inspect a ride and a toilet, showing that each is
+     * closed while the inspection is under way and reopened afterwards.
+     */
+    private static void partTwoAttractions() {
+        printHeading("PART 2 - ATTRACTIONS, OPERATORS AND INSPECTIONS");
+
+        Ride thunderRun = new Ride("R101", "Thunder Run", 4, "Roller coaster", 120);
+        Ride riverCarousel = new Ride("R102", "River Carousel", 6, "Carousel", 90);
+        Show skyCircus = new Show("S201", "Sky Circus", 20, 45, "Big Top");
+        Toilet northGate = new Toilet("F301", "North Gate");
+
+        Staff operator = new Staff("311", "Nadia Rahman", 29, "Ride Operator");
+        Staff inspector = new Staff("312", "Tom Whitfield", 41, "Safety Inspector");
+
+        System.out.println("Attractions set up for today:");
+
+        // Everything is held through the abstract Attraction type, so this
+        // loop does not care which of them is a ride and which is a show.
+        Attraction[] attractions = {thunderRun, riverCarousel, skyCircus};
+        for (Attraction attraction : attractions) {
+            System.out.println("  " + attraction);
+        }
+        System.out.println("  " + northGate);
+
+        System.out.println();
+        System.out.println("Operators:");
+        thunderRun.assignOperator(operator);
+        skyCircus.assignOperator(operator);
+        thunderRun.removeOperator();
+        thunderRun.assignOperator(operator);
+        printThinDivider();
+
+        System.out.println("Inspections:");
+        inspector.performInspection(thunderRun);
+        printThinDivider();
+
+        // A toilet is not an attraction and shares no ancestor with a ride,
+        // yet the same staff method inspects it: the parameter type is
+        // Inspectable, not Attraction.
+        inspector.performInspection(northGate,
+                "passed, with a note about the soap dispensers");
+        printThinDivider();
+
+        System.out.println("A show has nothing mechanical to inspect, so Show does not");
+        System.out.println("implement Inspectable and there is no inspection to call.");
+        printThinDivider();
+
+        System.out.println("State after the inspections:");
+        System.out.println("  " + thunderRun);
+        System.out.println("  " + northGate);
     }
 
     // ------------------------------------------------------------------

@@ -60,6 +60,47 @@ public class Staff extends Person {
     }
 
     /**
+     * Inspects anything that can be inspected, recording a passing result.
+     * This is the common case, so it has a short form.
+     *
+     * @param target the ride, toilet or other inspectable item
+     * @throws IllegalArgumentException if there is nothing to inspect
+     */
+    public void performInspection(Inspectable target) {
+        performInspection(target, "passed");
+    }
+
+    /**
+     * Inspects anything that can be inspected: closes it, records the outcome
+     * and reopens it. The parameter type is {@link Inspectable}, not
+     * {@link Attraction}, which is what lets the same method inspect a ride and
+     * a toilet even though the two share no superclass.
+     *
+     * @param target  the ride, toilet or other inspectable item
+     * @param outcome a short description of what the inspection found
+     * @throws IllegalArgumentException if there is nothing to inspect
+     */
+    public void performInspection(Inspectable target, String outcome) {
+        if (target == null) {
+            throw new IllegalArgumentException("something to inspect is required");
+        }
+        System.out.println();
+        System.out.println("[INSPECTION] " + getName() + " (" + jobTitle
+                + ") begins the inspection of " + target.getInspectionTargetName());
+        target.beginInspection();
+
+        // The item has to be shut while the inspection is under way, so the
+        // status is read here to show that it is.
+        System.out.println("[INSPECTION] status during the inspection: "
+                + target.getStatus());
+        target.recordInspection(outcome);
+        target.endInspection();
+        System.out.println("[INSPECTION] " + getName() + " finished with "
+                + target.getInspectionTargetName() + " - "
+                + target.getStatus() + ", closed=" + target.isClosed());
+    }
+
+    /**
      * Returns all of the details of this staff member on one line.
      *
      * @return the identifier, name, age and job title
