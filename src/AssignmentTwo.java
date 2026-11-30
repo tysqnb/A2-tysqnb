@@ -35,6 +35,8 @@ public class AssignmentTwo {
     public static void main(String[] args) {
         partOnePeople();
         partTwoAttractions();
+        partThreeWaitingLine();
+        partFourHistory();
 
         System.out.println();
         System.out.println(DIVIDER);
@@ -164,6 +166,112 @@ public class AssignmentTwo {
         System.out.println("State after the inspections:");
         System.out.println("  " + thunderRun);
         System.out.println("  " + northGate);
+    }
+
+    // ------------------------------------------------------------------
+    // Part 3: the waiting line
+    // ------------------------------------------------------------------
+
+    /**
+     * Adds several visitors to a ride's waiting line, prints the line, removes
+     * the visitor who should be served next and prints the line again. It also
+     * shows what happens when somebody asks to be served from an empty line.
+     */
+    private static void partThreeWaitingLine() {
+        printHeading("PART 3 - THE WAITING LINE");
+
+        Ride thunderRun = new Ride("R101", "Thunder Run", 3, "Roller coaster", 120);
+
+        // Visitors are added in this order, and the order has to be preserved:
+        // the first to join is the first to be served.
+        Visitor chloe = new Visitor("4001", "Chloe Adams", 24);
+        Visitor marcus = new Visitor("4002", "Marcus Bell", 31, "Season Pass");
+        Visitor aisha = new Visitor("4003", "Aisha Khan", 24, "Family Pass");
+        Visitor diego = new Visitor("4004", "Diego Ortiz", 17);
+
+        System.out.println("Four visitors join the line for " + thunderRun.getName() + ":");
+        thunderRun.addVisitorToLine(chloe);
+        thunderRun.addVisitorToLine(marcus);
+        thunderRun.addVisitorToLine(aisha);
+        thunderRun.addVisitorToLine(diego);
+
+        System.out.println();
+        thunderRun.displayWaitingLine();
+        printThinDivider();
+
+        System.out.println("The queue decides who is served next, not the park:");
+        Visitor next = thunderRun.removeNextVisitor();
+        System.out.println("  served next: " + next.getName());
+        printThinDivider();
+
+        thunderRun.displayWaitingLine();
+        printThinDivider();
+
+        // Emptying the line must be handled, not crash. The ride has a limit
+        // of three per cycle, so two more calls empty it and the third finds
+        // nothing to serve.
+        System.out.println("Emptying the rest of the line:");
+        thunderRun.removeNextVisitor();
+        thunderRun.removeNextVisitor();
+        thunderRun.removeNextVisitor();
+        printThinDivider();
+
+        thunderRun.displayWaitingLine();
+    }
+
+    // ------------------------------------------------------------------
+    // Part 4: the visit history
+    // ------------------------------------------------------------------
+
+    /**
+     * Records several visitors in a show's history, including one who is
+     * served twice, checks whether a given visitor appears, reports the count,
+     * and displays the history in the two required orders.
+     */
+    private static void partFourHistory() {
+        printHeading("PART 4 - THE VISIT HISTORY");
+
+        Show skyCircus = new Show("S201", "Sky Circus", 20, 45, "Big Top");
+
+        Visitor aisha = new Visitor("4003", "Aisha Khan", 24, "Family Pass");
+        Visitor chloe = new Visitor("4001", "Chloe Adams", 24);
+        Visitor marcus = new Visitor("4002", "Marcus Bell", 31, "Season Pass");
+        Visitor yuki = new Visitor("4005", "Yuki Tanaka", 42, "Season Pass");
+
+        // A second Chloe Adams: same name, different person, different age.
+        // She is the reason the name order needs a second key.
+        Visitor chloeSenior = new Visitor("4007", "Chloe Adams", 52);
+
+        System.out.println("Recording who Sky Circus has served:");
+        skyCircus.recordVisit(aisha);
+        skyCircus.recordVisit(marcus);
+        skyCircus.recordVisit(chloe);
+        skyCircus.recordVisit(yuki);
+        skyCircus.recordVisit(chloeSenior);
+        // Aisha comes back for the second performance. The history is a list,
+        // not a set, so the second visit is a second entry.
+        skyCircus.recordVisit(aisha);
+
+        System.out.println();
+        System.out.println("Has Marcus been served?");
+        skyCircus.hasVisited(marcus);
+
+        Visitor stranger = new Visitor("4099", "Nobody In Particular", 30);
+        System.out.println();
+        System.out.println("Has a visitor who never came been served?");
+        skyCircus.hasVisited(stranger);
+
+        System.out.println();
+        System.out.println("Number of visits recorded: " + skyCircus.getHistoryCount());
+        printThinDivider();
+
+        skyCircus.displayHistory();
+        printThinDivider();
+
+        skyCircus.displayHistoryByAge();
+        printThinDivider();
+
+        skyCircus.displayHistoryByNameThenAge();
     }
 
     // ------------------------------------------------------------------

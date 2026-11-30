@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -154,6 +155,202 @@ public abstract class Attraction {
      */
     public int getCyclesRun() {
         return cyclesRun;
+    }
+
+    // ------------------------------------------------------------------
+    // Part 3: the waiting line
+    // ------------------------------------------------------------------
+
+    /**
+     * Adds a visitor to the back of the waiting line. Visitors decide for
+     * themselves whether to join, so there is no limit on how many may wait.
+     *
+     * @param visitor the visitor joining the line
+     * @throws IllegalArgumentException if the visitor is null
+     */
+    public void addVisitorToLine(Visitor visitor) {
+        if (visitor == null) {
+            throw new IllegalArgumentException("a visitor is required to join the line");
+        }
+        waitingLine.offer(visitor);
+        System.out.println("[QUEUE] " + visitor.getName() + " (ID " + visitor.getId()
+                + ") joined the line for " + name
+                + " - " + waitingLine.size() + " waiting");
+    }
+
+    /**
+     * Removes and returns the visitor at the front of the waiting line, which
+     * is the one who has waited longest.
+     *
+     * @return the next visitor to be served, or null when nobody is waiting
+     */
+    public Visitor removeNextVisitor() {
+        Visitor next = waitingLine.poll();
+        if (next == null) {
+            System.out.println("[QUEUE] nobody is waiting for " + name
+                    + ", so there is nobody to serve");
+            return null;
+        }
+        System.out.println("[QUEUE] " + next.getName() + " (ID " + next.getId()
+                + ") left the front of the line for " + name
+                + " - " + waitingLine.size() + " still waiting");
+        return next;
+    }
+
+    /**
+     * Prints everyone waiting for this attraction, in the order they joined.
+     */
+    public void displayWaitingLine() {
+        if (waitingLine.isEmpty()) {
+            System.out.println("[QUEUE] nobody is waiting for " + name);
+            return;
+        }
+        System.out.println("[QUEUE] waiting for " + name
+                + " (first in line is served first):");
+        int place = 1;
+        for (Visitor visitor : waitingLine) {
+            System.out.println("  " + place + ". " + visitor.getName()
+                    + " (age " + visitor.getAge() + ", ID " + visitor.getId() + ")");
+            place++;
+        }
+    }
+
+    /**
+     * Returns how many visitors are waiting for this attraction.
+     *
+     * @return the number of visitors in the waiting line
+     */
+    public int getWaitingCount() {
+        return waitingLine.size();
+    }
+
+    // ------------------------------------------------------------------
+    // Part 4: the visit history
+    // ------------------------------------------------------------------
+
+    /**
+     * Records that this attraction has served a visitor. The same visitor may
+     * be recorded more than once, because being served twice is two visits.
+     *
+     * @param visitor the visitor who was served
+     * @throws IllegalArgumentException if the visitor is null
+     */
+    public void recordVisit(Visitor visitor) {
+        if (visitor == null) {
+            throw new IllegalArgumentException("a visitor is required to record a visit");
+        }
+        history.add(visitor);
+        System.out.println("[HISTORY] " + name + " recorded a visit by "
+                + visitor.getName() + " (ID " + visitor.getId() + ") - "
+                + history.size() + " visit(s) recorded today");
+    }
+
+    /**
+     * Reports whether a particular visitor already appears in this
+     * attraction's history. The check uses {@link Visitor#equals(Object)}, so
+     * two visitor objects for the same person are recognised as the same
+     * person.
+     *
+     * @param visitor the visitor to look for
+     * @return true when this visitor appears in the history
+     */
+    public boolean hasVisited(Visitor visitor) {
+        boolean found = visitor != null && history.contains(visitor);
+        String who = visitor == null ? "null" : visitor.getName();
+        System.out.println("[HISTORY] " + who + (found ? " appears" : " does not appear")
+                + " in the history of " + name);
+        return found;
+    }
+
+    /**
+     * Returns how many visits this attraction has recorded today.
+     *
+     * @return the number of entries in the history
+     */
+    public int getHistoryCount() {
+        return history.size();
+    }
+
+    /**
+     * Prints the history in the order the visitors were served.
+     */
+    public void displayHistory() {
+        if (history.isEmpty()) {
+            System.out.println("[HISTORY] " + name + " has not served anybody yet");
+            return;
+        }
+        System.out.println("[HISTORY] everyone " + name
+                + " has served, in the order they were served:");
+        int seat = 1;
+        for (Visitor visitor : history) {
+            System.out.println("  " + seat + ". " + visitor.getName()
+                    + " (age " + visitor.getAge() + ", ID " + visitor.getId() + ")");
+            seat++;
+        }
+    }
+
+    /**
+     * Prints the history ordered by the visitors' age, youngest first. This
+     * uses the natural ordering that {@link Visitor} implements.
+     */
+    public void displayHistoryByAge() {
+        if (history.isEmpty()) {
+            System.out.println("[HISTORY] " + name + " has not served anybody yet");
+            return;
+        }
+        // The history has to keep the order the visits happened in, so the
+        // sorting is done on a copy.
+        List<Visitor> ordered = new ArrayList<>(history);
+        Collections.sort(ordered);
+        System.out.println("[HISTORY] " + name
+                + " ordered by age (youngest first):");
+        for (Visitor visitor : ordered) {
+            System.out.println("  " + visitor.getName()
+                    + " (age " + visitor.getAge() + ")");
+        }
+    }
+
+    /**
+     * Prints the history ordered by name, with age deciding the order for
+     * visitors who share a name. This uses a {@link Comparator} supplied from
+     * outside the visitor class, so it is completely independent of the age
+     * ordering above.
+     */
+    public void displayHistoryByNameThenAge() {
+        if (history.isEmpty()) {
+            System.out.println("[HISTORY] " + name + " has not served anybody yet");
+            return;
+        }
+        List<Visitor> ordered = new ArrayList<>(history);
+        Collections.sort(ordered, new VisitorNameComparator());
+        System.out.println("[HISTORY] " + name
+                + " ordered by name, then age:");
+        for (Visitor visitor : ordered) {
+            System.out.println("  " + visitor.getName()
+                    + " (age " + visitor.getAge() + ")");
+        }
+    }
+
+    /**
+     * Returns a copy of the visitors currently waiting, in order. A copy is
+     * returned so that callers can read the line without being able to change
+     * it.
+     *
+     * @return a new list of the waiting visitors
+     */
+    public List<Visitor> getWaitingVisitors() {
+        return new ArrayList<>(waitingLine);
+    }
+
+    /**
+     * Returns a copy of the visitors this attraction has served, in the order
+     * they were served. A copy is returned so that callers can read the
+     * history without being able to change it.
+     *
+     * @return a new list of the served visitors
+     */
+    public List<Visitor> getHistory() {
+        return new ArrayList<>(history);
     }
 
     /**
