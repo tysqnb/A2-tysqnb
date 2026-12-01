@@ -37,6 +37,8 @@ public class AssignmentTwo {
         partTwoAttractions();
         partThreeWaitingLine();
         partFourHistory();
+        partFiveOperatingAnAttraction();
+        partSixManagingThePark();
 
         System.out.println();
         System.out.println(DIVIDER);
@@ -272,6 +274,186 @@ public class AssignmentTwo {
         printThinDivider();
 
         skyCircus.displayHistoryByNameThenAge();
+    }
+
+    // ------------------------------------------------------------------
+    // Part 5: operating an attraction
+    // ------------------------------------------------------------------
+
+    /**
+     * Sets up a ride and a show, runs cycles on both, and shows the cases where
+     * each refuses: a ride with no operator, with nobody waiting, and closed for
+     * inspection, and a show with no operator. It also shows a show performing
+     * to an empty house and still counting the cycle.
+     */
+    private static void partFiveOperatingAnAttraction() {
+        printHeading("PART 5 - OPERATING AN ATTRACTION");
+
+        Ride thunderRun = new Ride("R101", "Thunder Run", 3, "Roller coaster", 120);
+        Show skyCircus = new Show("S201", "Sky Circus", 4, 45, "Big Top");
+        Staff nadia = new Staff("311", "Nadia Rahman", 29, "Ride Operator");
+        Staff tom = new Staff("312", "Tom Whitfield", 41, "Show Manager");
+        Staff inspector = new Staff("314", "Ines Duarte", 36, "Safety Inspector");
+
+        System.out.println("State before any cycles run:");
+        System.out.println("  " + thunderRun);
+        System.out.println("  " + skyCircus);
+        printThinDivider();
+
+        System.out.println("A ride with no operator:");
+        thunderRun.runCycle();
+        thunderRun.assignOperator(nadia);
+        System.out.println("A ride whose operator has just arrived, but nobody is waiting:");
+        thunderRun.runCycle();
+        printThinDivider();
+
+        System.out.println("Five visitors join the line; the ride takes three per cycle:");
+        thunderRun.addVisitorToLine(new Visitor("4001", "Chloe Adams", 24));
+        thunderRun.addVisitorToLine(new Visitor("4002", "Marcus Bell", 31, "Season Pass"));
+        thunderRun.addVisitorToLine(new Visitor("4003", "Aisha Khan", 24, "Family Pass"));
+        thunderRun.addVisitorToLine(new Visitor("4004", "Diego Ortiz", 17));
+        thunderRun.addVisitorToLine(new Visitor("4005", "Yuki Tanaka", 42, "Season Pass"));
+        thunderRun.displayWaitingLine();
+        printThinDivider();
+
+        thunderRun.runCycle();
+        thunderRun.runCycle();
+        System.out.println("A third cycle is asked for, but the line is empty:");
+        thunderRun.runCycle();
+        printThinDivider();
+
+        System.out.println("After the cycles:");
+        thunderRun.displayWaitingLine();
+        thunderRun.displayHistory();
+        System.out.println("  cycles run: " + thunderRun.getCyclesRun());
+        printThinDivider();
+
+        System.out.println("A visitor joins, then the ride is closed for a safety check:");
+        thunderRun.addVisitorToLine(new Visitor("4010", "Ravi Patel", 35));
+        thunderRun.beginInspection();
+        thunderRun.runCycle();
+        thunderRun.recordInspection("failed: brake sensor on car 2");
+        thunderRun.endInspection();
+        System.out.println("The ride is reopened, so the cycle can run:");
+        thunderRun.runCycle();
+        System.out.println("  cycles run: " + thunderRun.getCyclesRun());
+        printThinDivider();
+
+        System.out.println("The show follows a different rule:");
+        skyCircus.runCycle();
+        skyCircus.assignOperator(tom);
+        System.out.println("The house is empty, but the performance goes ahead:");
+        skyCircus.runCycle();
+        printThinDivider();
+
+        System.out.println("Six visitors queue for the show, which admits four per performance:");
+        skyCircus.addVisitorToLine(new Visitor("4002", "Marcus Bell", 31, "Season Pass"));
+        skyCircus.addVisitorToLine(new Visitor("4003", "Aisha Khan", 24, "Family Pass"));
+        skyCircus.addVisitorToLine(new Visitor("4005", "Yuki Tanaka", 42, "Season Pass"));
+        skyCircus.addVisitorToLine(new Visitor("4011", "Elena Rossi", 38));
+        skyCircus.addVisitorToLine(new Visitor("4012", "Sam Okafor", 9));
+        skyCircus.addVisitorToLine(new Visitor("4013", "Grace Lim", 27));
+        skyCircus.runCycle();
+        skyCircus.runCycle();
+        printThinDivider();
+
+        skyCircus.displayHistory();
+        System.out.println("  cycles run: " + skyCircus.getCyclesRun());
+        System.out.println("  still waiting: " + skyCircus.getWaitingCount());
+        printThinDivider();
+
+        System.out.println("End of shift, so the ride gets its safety check:");
+        inspector.performInspection(thunderRun, "passed, back in service tomorrow");
+    }
+
+    // ------------------------------------------------------------------
+    // Part 6: managing the park
+    // ------------------------------------------------------------------
+
+    /**
+     * Builds a park with three attractions, registers them, looks one up by its
+     * identifier, reports the seats each one has served, and reports the number
+     * of distinct visitors the park admitted. The same visitors go to more than
+     * one attraction, so the two totals differ.
+     */
+    private static void partSixManagingThePark() {
+        printHeading("PART 6 - MANAGING THE PARK");
+
+        Park park = new Park("Wonderland Gardens");
+        Ride thunderRun = new Ride("R101", "Thunder Run", 3, "Roller coaster", 120);
+        Ride riverCarousel = new Ride("R102", "River Carousel", 6, "Carousel", 90);
+        Show skyCircus = new Show("S201", "Sky Circus", 10, 45, "Big Top");
+
+        Staff nadia = new Staff("311", "Nadia Rahman", 29, "Ride Operator");
+        Staff tom = new Staff("312", "Tom Whitfield", 41, "Show Manager");
+
+        System.out.println("Registering the park's attractions:");
+        park.register(thunderRun);
+        park.register(riverCarousel);
+        park.register(skyCircus);
+
+        // The same identifier twice would make the lookup ambiguous, so the
+        // park refuses the second one instead of quietly replacing the first.
+        System.out.println("Registering the same ride a second time:");
+        park.register(thunderRun);
+        printThinDivider();
+
+        System.out.println("Looking an attraction up by its identifier:");
+        Attraction found = park.findById("S201");
+        System.out.println("  found: " + found);
+        park.findById("R999");
+        printThinDivider();
+
+        // The same four people, spread across the three attractions. Chloe and
+        // Aisha each go to two of them, so the park admitted fewer different
+        // people than it served seats.
+        Visitor chloe = new Visitor("4001", "Chloe Adams", 24);
+        Visitor aisha = new Visitor("4003", "Aisha Khan", 24, "Family Pass");
+        Visitor marcus = new Visitor("4002", "Marcus Bell", 31, "Season Pass");
+        Visitor yuki = new Visitor("4005", "Yuki Tanaka", 42, "Season Pass");
+
+        thunderRun.assignOperator(nadia);
+        thunderRun.addVisitorToLine(chloe);
+        thunderRun.addVisitorToLine(aisha);
+        thunderRun.addVisitorToLine(marcus);
+        thunderRun.runCycle();
+
+        riverCarousel.assignOperator(nadia);
+        riverCarousel.addVisitorToLine(aisha);
+        riverCarousel.addVisitorToLine(chloe);
+        riverCarousel.addVisitorToLine(yuki);
+        riverCarousel.runCycle();
+
+        skyCircus.assignOperator(tom);
+        skyCircus.addVisitorToLine(chloe);
+        skyCircus.addVisitorToLine(yuki);
+        skyCircus.runCycle();
+        printThinDivider();
+
+        System.out.println("Seats served, attraction by attraction:");
+        for (Attraction attraction : park.getAttractions()) {
+            System.out.println("  " + attraction.getAttractionId() + " "
+                    + attraction.getName() + ": " + attraction.getHistoryCount()
+                    + " seat(s)");
+        }
+        System.out.println();
+        System.out.println("Seats served at R101 by a single lookup: "
+                + park.seatsServed("R101"));
+
+        int totalSeats = 0;
+        for (Attraction attraction : park.getAttractions()) {
+            totalSeats += attraction.getHistoryCount();
+        }
+        System.out.println("Seats served across the park: " + totalSeats);
+        System.out.println("Distinct visitors the park admitted: "
+                + park.countDistinctVisitors());
+        System.out.println("  (Chloe and Aisha each went to two attractions, so the");
+        System.out.println("   number of people is smaller than the number of seats)");
+        printThinDivider();
+
+        park.displaySummary();
+        System.out.println();
+        System.out.println("By the way: " + park.size() + " attractions are registered.");
     }
 
     // ------------------------------------------------------------------

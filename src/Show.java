@@ -71,6 +71,33 @@ public class Show extends Attraction {
     }
 
     /**
+     * Returns why this show cannot perform right now, or null when it can. A
+     * show needs an operator and nothing else: the house may be empty and the
+     * performance still goes ahead.
+     *
+     * @return a printable reason, or null when a cycle may run
+     */
+    @Override
+    protected String checkReadiness() {
+        if (getOperator() == null) {
+            return "no operator has been assigned";
+        }
+        return null;
+    }
+
+    /**
+     * Describes admitting one visitor to the performance.
+     *
+     * @param visitor the visitor being admitted
+     * @return a description of the admission
+     */
+    @Override
+    protected String describeServing(Visitor visitor) {
+        return "admitted " + visitor.getName() + " (ID " + visitor.getId()
+                + ") to the performance in the " + venue;
+    }
+
+    /**
      * Returns all of the details of this show on one line.
      *
      * @return the shared details plus the duration and venue

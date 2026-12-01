@@ -353,6 +353,73 @@ public abstract class Attraction {
         return new ArrayList<>(history);
     }
 
+    // ------------------------------------------------------------------
+    // Part 5: operating an attraction
+    // ------------------------------------------------------------------
+
+    /**
+     * Runs one cycle of this attraction: takes the next visitors from the front
+     * of the waiting line, records them in the history and counts the cycle.
+     *
+     * <p>The sequence is the same for every kind of attraction, so it is
+     * written here once and marked {@code final}: a subclass cannot replace it
+     * and forget to record a visit. What the subclasses supply instead are the
+     * two decisions that genuinely differ — whether a cycle may run at all, and
+     * how to describe serving a visitor.</p>
+     *
+     * @return how many visitors this cycle served, which is zero when the
+     *         attraction refused to run or when a show performed to an empty
+     *         house
+     */
+    public final int runCycle() {
+        String refusal = checkReadiness();
+        if (refusal != null) {
+            System.out.println("[CYCLE] " + attractionId + " \"" + name
+                    + "\" refused to run: " + refusal);
+            return 0;
+        }
+
+        int served = 0;
+        while (served < maxVisitorsPerCycle && !waitingLine.isEmpty()) {
+            Visitor visitor = removeNextVisitor();
+            recordVisit(visitor);
+            System.out.println("[CYCLE] " + attractionId + " "
+                    + describeServing(visitor));
+            served++;
+        }
+
+        cyclesRun++;
+        if (served == 0) {
+            // Only a show can get this far with nobody waiting: a performance
+            // goes ahead to an empty house and still counts as a cycle.
+            System.out.println("[CYCLE] " + attractionId + " \"" + name
+                    + "\" performed to an empty house - cycle " + cyclesRun
+                    + ", 0 visitors served");
+        } else {
+            System.out.println("[CYCLE] " + attractionId + " \"" + name
+                    + "\" completed cycle " + cyclesRun + " with " + served
+                    + " visitor(s) served");
+        }
+        return served;
+    }
+
+    /**
+     * Returns why this attraction cannot run a cycle right now, or null when it
+     * can. This is the rule each kind of attraction supplies for itself.
+     *
+     * @return a printable reason, or null when a cycle may run
+     */
+    protected abstract String checkReadiness();
+
+    /**
+     * Returns a description of serving one visitor, in the words that suit this
+     * kind of attraction: a ride dispatches, a show admits.
+     *
+     * @param visitor the visitor being served
+     * @return a description of the visitor being served
+     */
+    protected abstract String describeServing(Visitor visitor);
+
     /**
      * Returns the kind of attraction this is, for example "Ride" or "Show".
      * Used in the console output and in the backup file.

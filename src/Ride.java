@@ -82,6 +82,39 @@ public class Ride extends Attraction implements Inspectable {
     }
 
     /**
+     * Returns why this ride cannot dispatch right now, or null when it can. A
+     * ride runs only when it has an operator, somebody is waiting, and it is
+     * not closed for inspection.
+     *
+     * @return a printable reason, or null when a cycle may run
+     */
+    @Override
+    protected String checkReadiness() {
+        if (getOperator() == null) {
+            return "no operator has been assigned";
+        }
+        if (isClosed()) {
+            return "it is closed for inspection";
+        }
+        if (getWaitingCount() == 0) {
+            return "nobody is waiting";
+        }
+        return null;
+    }
+
+    /**
+     * Describes dispatching one visitor on this ride.
+     *
+     * @param visitor the visitor being dispatched
+     * @return a description of the dispatch
+     */
+    @Override
+    protected String describeServing(Visitor visitor) {
+        return "dispatched " + visitor.getName() + " (ID " + visitor.getId()
+                + ") on the " + rideType.toLowerCase();
+    }
+
+    /**
      * Returns a description of this ride for the inspection log.
      *
      * @return a description such as "ride Thunder Run (R101)"
