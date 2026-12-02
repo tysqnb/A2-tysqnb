@@ -88,4 +88,19 @@ final class InspectionRecord {
     String getLastResult() {
         return lastResult;
     }
+
+    /**
+     * Puts the record back into a state that was saved earlier, used when a
+     * backup is loaded. No message is printed: the caller reports the restore
+     * as a whole.
+     *
+     * @param closed     whether the item was closed when it was saved
+     * @param lastResult the outcome of its last inspection
+     */
+    void restore(boolean closed, String lastResult) {
+        this.inProgress = closed;
+        if (lastResult != null && !lastResult.trim().isEmpty()) {
+            this.lastResult = lastResult.trim();
+        }
+    }
 }

@@ -353,6 +353,36 @@ public abstract class Attraction {
         return new ArrayList<>(history);
     }
 
+    /**
+     * Puts a visitor back into the waiting line when a backup is loaded. The
+     * method is package-private on purpose: restoring is the storage class's
+     * job, and the rest of the program has no business adding to a line without
+     * the log message that {@link #addVisitorToLine(Visitor)} prints.
+     *
+     * @param visitor the visitor to put back
+     */
+    void restoreWaitingVisitor(Visitor visitor) {
+        waitingLine.offer(visitor);
+    }
+
+    /**
+     * Puts a visit back into the history when a backup is loaded.
+     *
+     * @param visitor the visitor to put back
+     */
+    void restoreHistoryVisitor(Visitor visitor) {
+        history.add(visitor);
+    }
+
+    /**
+     * Puts the cycle count back when a backup is loaded.
+     *
+     * @param cyclesRun the number of cycles already run
+     */
+    void restoreCyclesRun(int cyclesRun) {
+        this.cyclesRun = Math.max(0, cyclesRun);
+    }
+
     // ------------------------------------------------------------------
     // Part 5: operating an attraction
     // ------------------------------------------------------------------

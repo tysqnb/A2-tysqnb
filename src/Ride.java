@@ -184,6 +184,16 @@ public class Ride extends Attraction implements Inspectable {
     }
 
     /**
+     * Puts the inspection state back when a backup is loaded.
+     *
+     * @param closed     whether the ride was closed when it was saved
+     * @param lastResult the outcome of its last inspection
+     */
+    void restoreInspectionState(boolean closed, String lastResult) {
+        inspection.restore(closed, lastResult);
+    }
+
+    /**
      * Returns all of the details of this ride on one line.
      *
      * @return the shared details plus the ride type, height limit and status

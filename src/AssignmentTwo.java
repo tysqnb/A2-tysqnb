@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,6 +29,12 @@ public class AssignmentTwo {
     /** Thin divider used between records within a part. */
     private static final String THIN_DIVIDER = "-".repeat(78);
 
+    /** Where Part 7 writes its backup. */
+    private static final String BACKUP_FILE = "data/park-backup.txt";
+
+    /** The deliberately damaged file Part 7 loads to show the error handling. */
+    private static final String DAMAGED_FILE = "data/damaged-backup.txt";
+
     /**
      * Runs the demonstration. Not used by the assignment itself, but standard
      * for a Java entry point.
@@ -39,6 +48,7 @@ public class AssignmentTwo {
         partFourHistory();
         partFiveOperatingAnAttraction();
         partSixManagingThePark();
+        partSevenBackupAndRestore();
 
         System.out.println();
         System.out.println(DIVIDER);
@@ -457,8 +467,184 @@ public class AssignmentTwo {
     }
 
     // ------------------------------------------------------------------
+    // Part 7: backing up and restoring the park
+    // ------------------------------------------------------------------
+
+    /**
+     * Builds a park with two attractions, some visitors waiting and some
+     * already served, saves it, loads it into a fresh park and compares the
+     * two. It then tries a file that does not exist and a damaged file, to show
+     * that neither crashes the program.
+     */
+    private static void partSevenBackupAndRestore() {
+        printHeading("PART 7 - BACKING UP AND RESTORING THE PARK");
+
+        Park park = new Park("Wonderland Gardens");
+        Ride thunderRun = new Ride("R101", "Thunder Run", 3, "Roller coaster", 120);
+        Show skyCircus = new Show("S201", "Sky Circus", 10, 45, "Big Top");
+        Staff nadia = new Staff("311", "Nadia Rahman", 29, "Ride Operator");
+        Staff tom = new Staff("312", "Tom Whitfield", 41, "Show Manager");
+
+        park.register(thunderRun);
+        park.register(skyCircus);
+        thunderRun.assignOperator(nadia);
+        skyCircus.assignOperator(tom);
+
+        // Five visitors ride, so the ride has served five and its line is
+        // empty, then two more join and are left waiting for the backup.
+        thunderRun.addVisitorToLine(new Visitor("4001", "Chloe Adams", 24));
+        thunderRun.addVisitorToLine(new Visitor("4002", "Marcus Bell", 31, "Season Pass"));
+        thunderRun.addVisitorToLine(new Visitor("4003", "Aisha Khan", 24, "Family Pass"));
+        thunderRun.addVisitorToLine(new Visitor("4004", "Diego Ortiz", 17));
+        thunderRun.addVisitorToLine(new Visitor("4005", "Yuki Tanaka", 42, "Season Pass"));
+        thunderRun.runCycle();
+        thunderRun.runCycle();
+        thunderRun.addVisitorToLine(new Visitor("4006", "Elena Rossi", 38));
+        thunderRun.addVisitorToLine(new Visitor("4007", "Sam Okafor", 9));
+
+        skyCircus.addVisitorToLine(new Visitor("4002", "Marcus Bell", 31, "Season Pass"));
+        skyCircus.addVisitorToLine(new Visitor("4003", "Aisha Khan", 24, "Family Pass"));
+        skyCircus.addVisitorToLine(new Visitor("4010", "Grace Lim", 27));
+        skyCircus.runCycle();
+        skyCircus.addVisitorToLine(new Visitor("4011", "Ravi Patel", 35));
+
+        System.out.println("The park before the backup:");
+        park.displaySummary();
+        System.out.println();
+        System.out.println("  " + thunderRun);
+        System.out.println("  " + skyCircus);
+        printThinDivider();
+
+        System.out.println("Saving the park to " + BACKUP_FILE + ":");
+        if (!ParkStorage.save(park, BACKUP_FILE)) {
+            System.out.println("  without a backup there is nothing to demonstrate, "
+                    + "so this part stops here");
+            return;
+        }
+        printThinDivider();
+
+        System.out.println("Loading that file into a fresh park:");
+        Park restored = ParkStorage.load(BACKUP_FILE);
+        printThinDivider();
+
+        System.out.println("Comparing the two parks:");
+        if (restored == null) {
+            System.out.println("  nothing was restored");
+        } else {
+            compareParks(park, restored);
+        }
+        printThinDivider();
+
+        System.out.println("Restoring from a file that is not there:");
+        Park missing = ParkStorage.load("data/no-such-backup.txt");
+        System.out.println("  the load returned " + missing + ", and the program carried on");
+        printThinDivider();
+
+        System.out.println("Restoring from a damaged file:");
+        writeDamagedBackup(DAMAGED_FILE);
+        Park damaged = ParkStorage.load(DAMAGED_FILE);
+        if (damaged != null) {
+            System.out.println();
+            damaged.displaySummary();
+            System.out.println("  the two readable visits survived, the bad lines did not stop the load");
+        }
+    }
+
+    // ------------------------------------------------------------------
     // Output helpers
     // ------------------------------------------------------------------
+
+    /**
+     * Compares two parks attraction by attraction and reports what differs.
+     *
+     * @param original the park that was saved
+     * @param restored the park that was loaded back
+     */
+    private static void compareParks(Park original, Park restored) {
+        boolean everythingMatches = original.size() == restored.size();
+        for (Attraction attraction : original.getAttractions()) {
+            Attraction other = restored.getAttraction(attraction.getAttractionId());
+            if (other == null) {
+                System.out.println("  " + attraction.getAttractionId()
+                        + " is missing after the restore");
+                everythingMatches = false;
+                continue;
+            }
+            String before = describeState(attraction);
+            String after = describeState(other);
+            boolean same = before.equals(after);
+            System.out.println("  " + (same ? "same" : "DIFF") + "  "
+                    + attraction.getAttractionId() + ": " + before);
+            if (!same) {
+                System.out.println("        restored: " + after);
+                everythingMatches = false;
+            }
+        }
+        System.out.println("  distinct visitors: "
+                + original.countDistinctVisitors() + " before, "
+                + restored.countDistinctVisitors() + " after");
+        System.out.println(everythingMatches
+                ? "  every attraction came back exactly as it was saved"
+                : "  something did not survive the round trip");
+    }
+
+    /**
+     * Describes the parts of an attraction that the backup has to preserve.
+     *
+     * @param attraction the attraction to describe
+     * @return the operator, the waiting line, the history and the cycle count
+     */
+    private static String describeState(Attraction attraction) {
+        Staff operator = attraction.getOperator();
+        return "operator " + (operator == null ? "nobody" : operator.getName())
+                + " | waiting " + attraction.getWaitingCount()
+                + " [" + names(attraction.getWaitingVisitors()) + "]"
+                + " | history " + attraction.getHistoryCount()
+                + " [" + names(attraction.getHistory()) + "]"
+                + " | cycles " + attraction.getCyclesRun();
+    }
+
+    /**
+     * Joins the names of a list of visitors, for the compact comparison above.
+     *
+     * @param visitors the visitors to name
+     * @return the names separated by commas
+     */
+    private static String names(List<Visitor> visitors) {
+        StringBuilder names = new StringBuilder();
+        for (Visitor visitor : visitors) {
+            if (names.length() > 0) {
+                names.append(", ");
+            }
+            names.append(visitor.getName());
+        }
+        return names.toString();
+    }
+
+    /**
+     * Writes a backup file with several kinds of damage in it: a value that is
+     * not a number, a record that is too short, a visitor with an impossible
+     * age and a record that names an attraction which is not there. The point
+     * is to see the loader report each line and keep the rest.
+     *
+     * @param path the file to write
+     */
+    private static void writeDamagedBackup(String path) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(path))) {
+            writer.println("# deliberately damaged backup, for Part 7's failure test");
+            writer.println("PARK|Damaged Park");
+            writer.println("ATTR|R101|Thunder Run|RIDE|3|2|Roller coaster|120|false|passed");
+            writer.println("ATTR|R102|River Carousel|RIDE|six|0|Carousel|90|false|never inspected");
+            writer.println("ATTR|S201|Sky Circus|SHOW|10|1");
+            writer.println("WAIT|R101|4001|Chloe Adams|not-a-number|Day Pass");
+            writer.println("WAIT|R999|4003|Aisha Khan|24|Family Pass");
+            writer.println("HIST|R101|4002|Marcus Bell|31|Season Pass");
+            writer.println("HIST|R101|4003|Aisha Khan|24|Family Pass");
+            System.out.println("  wrote a deliberately damaged file to " + path);
+        } catch (IOException e) {
+            System.out.println("  could not write the damaged file: " + e.getMessage());
+        }
+    }
 
     /**
      * Prints a part heading, framed so that the console output can be followed

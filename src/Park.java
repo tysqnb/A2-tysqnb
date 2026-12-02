@@ -94,6 +94,22 @@ public class Park {
     }
 
     /**
+     * Returns an attraction by its identifier without printing anything. This
+     * is what the storage class uses while loading a backup, where a message
+     * for every line would bury the messages that matter.
+     *
+     * @param attractionId the identifier to look for
+     * @return the attraction, or null when the park has none with that
+     *         identifier
+     */
+    public Attraction getAttraction(String attractionId) {
+        if (attractionId == null) {
+            return null;
+        }
+        return attractions.get(attractionId.trim().toUpperCase());
+    }
+
+    /**
      * Finds an attraction by its identifier.
      *
      * @param attractionId the identifier to look for
@@ -105,7 +121,7 @@ public class Park {
             System.out.println("[PARK] no identifier given, so nothing was found");
             return null;
         }
-        Attraction found = attractions.get(attractionId.trim().toUpperCase());
+        Attraction found = getAttraction(attractionId);
         if (found == null) {
             System.out.println("[PARK] no attraction has the identifier "
                     + attractionId);
