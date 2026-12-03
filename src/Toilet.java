@@ -1,12 +1,11 @@
 /**
- * A toilet block: a park facility, not an attraction.
+ * A toilet block. A facility, not an attraction.
  *
- * <p>A toilet has nothing in common with a ride — it serves nobody, it has no
- * waiting line and no operator — and yet it has to be inspected for safety
- * just like a ride does. So it is not part of the {@link Attraction} family; it
- * implements {@link Inspectable} on its own, and shares the inspection
- * bookkeeping with {@link Ride} through an {@link InspectionRecord}. The same
- * shape will do for the car parks and first-aid stations that come later.</p>
+ * <p>It has nothing in common with a ride: no visitors to serve, no line, no
+ * operator. It still gets inspected, which is the only reason it is here. So it
+ * is not in the {@link Attraction} family at all. It implements
+ * {@link Inspectable} and holds an {@link InspectionRecord} like Ride does, and
+ * the car parks and first-aid stations can follow the same pattern later.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0
@@ -22,7 +21,7 @@ public class Toilet implements Inspectable {
     /** Where in the park this facility is. */
     private final String location;
 
-    /** Shared inspection bookkeeping: closed while inspecting, plus result. */
+    /** Closed/result state, shared with Ride so the rule is in one place. */
     private final InspectionRecord inspection = new InspectionRecord();
 
     /**

@@ -1,17 +1,16 @@
 /**
- * A ride: the kind of attraction that only runs when somebody is waiting for
- * it.
+ * A ride. It only runs a cycle when somebody is waiting for it.
  *
- * <p>Everything a ride shares with a show — the identifier, the waiting line,
- * the history, the operator — lives in {@link Attraction}. What is added here
- * is what makes a ride a ride: the type of ride, a minimum height for safety,
- * and the fact that it must be closed while staff inspect it.</p>
+ * <p>The ID, the line, the history and the operator all come from
+ * {@link Attraction}. What is here is what makes a ride a ride: the type of
+ * ride, a minimum height, and the fact that it has to be shut while somebody
+ * inspects it.</p>
  *
- * <p>A ride is inspectable, so it implements {@link Inspectable}. The
- * bookkeeping that goes with being inspected is not repeated in this class: it
- * is delegated to an {@link InspectionRecord}, which is the same object a
- * {@link Toilet} uses. A ride and a toilet are not related by inheritance, but
- * they can still share the behaviour, and this is how.</p>
+ * <p>Rides are inspectable, so this implements {@link Inspectable}. I did not
+ * write the closed/last-result logic twice: it sits in an
+ * {@link InspectionRecord}, and this class and {@link Toilet} both hold one.
+ * They share no superclass, so holding the same small object was the way to do
+ * it.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0
@@ -33,7 +32,7 @@ public class Ride extends Attraction implements Inspectable {
     /** The shortest visitor, in centimetres, allowed on this ride. */
     private final int minimumHeightCm;
 
-    /** Shared inspection bookkeeping: closed while inspecting, plus result. */
+    /** Closed/result state, shared with Toilet so the rule is in one place. */
     private final InspectionRecord inspection = new InspectionRecord();
 
     /**

@@ -1,19 +1,17 @@
 /**
- * A visitor to the park: somebody who queues for attractions and takes part in
- * them.
+ * Someone who comes to the park, queues up, and rides or watches.
  *
- * <p>A visitor is a {@link Person} plus the kind of ticket they hold, which is
- * the extra information the park needs to know about them. Visitors are
- * ordered by age, because the brief asks for it and because an age order is
- * what management wants when reviewing who an attraction has served. Ties are
- * broken by name and then by identifier so that the order is total and
- * repeatable: two visitors of the same age never swap places between runs.</p>
+ * <p>A visitor is a {@link Person} with a ticket type on top. The ticket is
+ * the one extra thing the park needs to know, so it is the only field added
+ * here.</p>
  *
- * <p>Two visitor objects are the same person when they carry the same
- * identifier. That is what {@link #equals(Object)} and {@link #hashCode()}
- * express, and it is what lets a hash-based collection such as
- * {@link java.util.HashSet} recognise a repeat visitor instead of counting
- * them twice.</p>
+ * <p>Sorting is by age, youngest first. Two visitors the same age fall back to
+ * name and then to ID. Without that fallback the order would come out
+ * differently from run to run and the printed history would be hard to follow.</p>
+ *
+ * <p>Two visitor objects are the same person when their IDs match, which is
+ * what equals and hashCode compare. That is also how a HashSet notices someone
+ * coming back for a second look at the same show.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

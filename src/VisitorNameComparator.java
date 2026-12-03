@@ -1,18 +1,16 @@
 import java.util.Comparator;
 
 /**
- * Orders visitors by name, and then by age for visitors who share a name.
+ * Sorts visitors by name, and by age when two of them share a name.
  *
- * <p>The brief asks for a second way of ordering the visit history that is
- * independent of the age order built into the visitor class. {@code Visitor}
- * already implements {@link Comparable} so that its objects sort by age; the
- * only way to have a second, unrelated order as well is to supply a
- * {@link Comparator} from outside, which is what this class is for.</p>
+ * <p>Part 4 wants a second order for the history that has nothing to do with
+ * age. Visitor already implements {@link Comparable} by age, and a class
+ * cannot have two natural orders, so the second one has to come from outside as
+ * a {@link Comparator}. That is all this class is.</p>
  *
- * <p>Name alone is not enough to order by: two different visitors can be
- * called the same thing. Age breaks that tie, and the identifier breaks the
- * remaining one, so the ordering is total and the same list prints in the same
- * order every time.</p>
+ * <p>Name on its own is not enough to sort by, because two different people can
+ * be called Chloe Adams. Age splits that, and the ID splits the last of it, so
+ * the same list prints in the same order every time.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

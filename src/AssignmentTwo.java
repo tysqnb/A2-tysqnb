@@ -9,17 +9,15 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Assessment 2 demonstration program for the PROG2004 theme park system.
+ * Assignment 2 demonstration for the PROG2004 theme park system.
  *
- * <p>There is no user interface and no real staff or visitors, so this class
- * stands in for them: it creates the park's objects and exercises their
- * behaviour, printing a running commentary to the console. The console output
- * is the only window into the system, so every method that changes something
- * logs what it did.</p>
+ * <p>There is no interface and no real staff or visitors, so this class stands
+ * in for them. It builds the objects, works them, and prints what happened.
+ * Since the console is the only way to see the system, every method that
+ * changes something writes a line about it.</p>
  *
- * <p>The demonstration is divided into the eight parts of the brief, each in
- * its own method and marked with a comment, so that each part can be read (and
- * marked) on its own.</p>
+ * <p>main is cut into the eight parts of the brief, one method each, with a
+ * comment over each one, so a part can be read (or marked) without the rest.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

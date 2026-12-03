@@ -1,18 +1,16 @@
 /**
- * Runs one attraction's cycles on a worker thread.
+ * Runs one attraction's cycles on a worker thread. This is what Part 8 hands to
+ * the thread pool.
  *
- * <p>This is the piece of work handed to the thread pool in Part 8. It is a
- * {@link Runnable}, which is all a pool needs: an object with a
- * {@link #run()} method that does the job and returns nothing. The work is the
- * same whether the attraction is a ride or a show, because both are held here
- * as an {@link Attraction}, so one runner class is enough for the whole
- * park.</p>
+ * <p>A pool only wants something with a {@link #run()} method, which is
+ * {@link Runnable}. The job is the same whether it is a ride or a show, since
+ * both are {@link Attraction} here, so one runner covers every attraction in
+ * the park.</p>
  *
- * <p>After every cycle the runner adds the seats it just served to the park's
- * single park-wide total. Several runners do that at the same time, which is
- * exactly why that total is an {@code AtomicInteger} rather than an
- * {@code int}: read, add and write have to happen as one indivisible step, or
- * two threads can read the same value and one of the two updates is lost.</p>
+ * <p>After each cycle it adds those seats to the park's one total. Three of
+ * these run at once, and that is why the total is an {@code AtomicInteger} and
+ * not an {@code int}. With a plain int, two threads can read the same value,
+ * both add, and one of the two additions disappears.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

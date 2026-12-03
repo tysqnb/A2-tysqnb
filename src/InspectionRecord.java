@@ -1,14 +1,13 @@
 /**
- * The bookkeeping behind an inspection: whether one is under way, and what the
- * last one found.
+ * Holds the bits of an inspection: is one happening, and what did the last one
+ * find.
  *
- * <p>{@link Ride} and {@link Toilet} are unrelated types — one is an
- * attraction, the other is a facility — but both have to be closed while an
- * inspection is under way and both have to remember the result. They cannot
- * share a superclass, because a ride already has one, so they share this small
- * object instead (composition rather than inheritance) and each delegates its
- * inspection methods to it. The rule "closed while inspecting, open again
- * afterwards" is therefore written once.</p>
+ * <p>Ride and Toilet are unrelated. One is an attraction, the other is a
+ * facility. Both have to close while they are being checked and both have to
+ * remember the result, and a ride already extends something, so they cannot
+ * share a parent. Instead each one holds a copy of this and passes the calls
+ * along. Composition, not inheritance. The rule "closed while checking, open
+ * afterwards" is written once, here.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

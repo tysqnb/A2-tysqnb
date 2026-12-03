@@ -1,17 +1,13 @@
 /**
- * The state and behaviour shared by every person the park knows about: the
- * staff who run its attractions and the visitors who queue for them.
+ * The bits every person in the park has: a numeric ID, a name and an age.
  *
- * <p>Both kinds of person have a numeric identifier, a name and an age, so
- * that much is written here once and inherited by {@link Staff} and
- * {@link Visitor}. The class is abstract because the park only ever deals
- * with concrete kinds of person; a "plain person" would have no role in the
- * system and no reason to exist.</p>
+ * <p>Staff and visitors both need those three, so they are here and the two
+ * subclasses inherit them. Person is abstract because there is no such thing
+ * in this system as a person who is neither of the two.</p>
  *
- * <p>Every field is private and set once by the constructor, which rejects
- * any value that would leave the object invalid. The only way out afterwards
- * is through read-only getters, so an object cannot be pushed into an invalid
- * state once it has been created.</p>
+ * <p>The fields are final and every value is checked in the constructor. No
+ * setters, so once a person exists nothing can push it into a state that
+ * breaks the rules.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

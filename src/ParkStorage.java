@@ -9,15 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Saves the park to a text file and reads it back, so that a day's work
- * survives a restart.
+ * Writes the park to a text file and reads it back, so a day's work is still
+ * there after a restart.
  *
- * <p>The backup is a single file with one record per line, and the values in a
- * record are separated by a vertical bar. A comma would have been the obvious
- * delimiter, but attraction names and venues are free text and may contain
- * commas; a bar keeps the splitting unambiguous. Each line starts with the kind
- * of record it is, so one file can hold the park, its attractions, their
- * operators, the visitors still waiting and the visitors already served:</p>
+ * <p>One file, one record per line, values separated by a vertical bar. I did
+ * not use commas: attraction names and venues are free text and could easily
+ * have one in them, and then splitting the line would go wrong. The first value
+ * on each line says what kind of record it is, so the park, its operators, the
+ * waiting visitors and the served visitors can all live in the same file:</p>
  *
  * <pre>
  * ATTR|R101|Thunder Run|RIDE|3|2|Roller coaster|120|false|passed
@@ -26,15 +25,14 @@ import java.util.List;
  * HIST|R101|4001|Chloe Adams|24|Day Pass
  * </pre>
  *
- * <p>One file rather than one per attraction: the park is the unit that is
- * backed up and restored, and a single file means a single thing to open, to
- * close, and to report on. Lines are read into a list first, which lets the
- * park be created with the name it was saved under before any of its contents
- * are applied, and lets one bad line be reported and skipped without losing the
- * rest of the park.</p>
+ * <p>Why one file and not one per attraction: the park is what gets backed up,
+ * so it is one thing to open, one to close and one to report on. The lines are
+ * read into a list before anything is built, which means the park can be made
+ * with its saved name first, and a broken line can be dropped without taking
+ * the rest of the park down with it.</p>
  *
- * <p>Everything that touches the disk uses try-with-resources, so the file is
- * closed whether the work succeeded or failed.</p>
+ * <p>Everything that touches the disk is in try-with-resources, so the file
+ * gets closed whether it worked or not.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

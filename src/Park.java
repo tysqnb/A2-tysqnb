@@ -7,23 +7,17 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * The whole park: every attraction in it, and the totals management wants
- * across all of them.
+ * The whole park: all of its attractions, plus the totals management asks for.
  *
- * <p>The park holds its attractions in a {@link Map} keyed by the attraction's
- * identifier, so finding one by its identifier is a single lookup rather than a
- * walk through the whole collection. The map is a {@link LinkedHashMap}, which
- * looks an identifier up just as quickly as a plain {@code HashMap} but also
- * remembers the order the attractions were registered in: reports and the
- * backup file then come out in a stable order instead of a different one each
- * run.</p>
+ * <p>Attractions sit in a {@link Map} keyed by ID, so finding one is a lookup
+ * and not a scan. I used a {@link LinkedHashMap} because it looks up just as
+ * fast as a plain HashMap but also keeps the order things were registered in,
+ * which means the reports and the backup file come out the same way every run.</p>
  *
- * <p>Counting the visitors the park admitted over the day is a different job
- * from counting an attraction's visits. One attraction may serve the same
- * visitor twice and that is two visits, so its history is a {@link List}. The
- * park, however, wants each person counted once, whichever attractions they
- * went to, so it unites every history in a {@link Set} and lets the set's
- * uniqueness rule do the work.</p>
+ * <p>The park-wide visitor count is a different question from one attraction's
+ * history. An attraction can serve the same person twice and that is two seats.
+ * The park wants each person once, so it dumps every history into a
+ * {@link Set} and lets the set throw the duplicates away.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

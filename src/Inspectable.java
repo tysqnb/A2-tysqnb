@@ -1,19 +1,16 @@
 /**
- * The contract shared by everything in the park that staff must inspect for
- * safety from time to time.
+ * Anything staff have to inspect for safety now and then.
  *
- * <p>A ride is an attraction and needs inspecting; a show is an attraction and
- * does not; a toilet is not an attraction at all and yet still needs
- * inspecting, and so will the car parks and first-aid stations added later.
- * Those types have nothing in common except that a person can walk up to them
- * with a clipboard, so the common ground is expressed here as an interface
- * rather than forced into the attraction family.</p>
+ * <p>A ride is an attraction and needs inspecting. A show is an attraction and
+ * does not. A toilet is not an attraction at all and still needs inspecting,
+ * and so will the car parks and first-aid stations later. The only thing those
+ * types have in common is that a staff member can walk up to them with a
+ * clipboard, so it is an interface and not a superclass. Forcing a toilet into
+ * the attraction family to reuse one method would have been much worse.</p>
  *
- * <p>Only the things every inspectable item can do belong here: report what it
- * is, be closed while the inspection is under way, record the outcome, be
- * reopened afterwards, and say what state it is in. Anything to do with
- * serving visitors is deliberately absent, because a toilet would have no
- * sensible answer.</p>
+ * <p>Only the shared bits are in here. Report what you are, close while the
+ * check is happening, record the result, open again, say what state you are
+ * in. Nothing about serving visitors, because a toilet has no answer to that.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

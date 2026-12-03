@@ -1,12 +1,9 @@
 /**
- * A member of the park's staff: somebody who operates an attraction and, when
- * the job calls for it, inspects the things that have to be checked for
- * safety.
+ * A member of staff. They operate an attraction, and some of them also carry
+ * out safety inspections on rides and toilet blocks.
  *
- * <p>A staff member is a {@link Person} plus a job title, which is the extra
- * information that says what they actually do in the park. The title is what
- * the console output uses to explain who is doing what, for example
- * "Operator" or "Safety Inspector".</p>
+ * <p>Staff is a {@link Person} plus a job title. The title is only used in the
+ * console output, but without it the log would not show who did which job.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0

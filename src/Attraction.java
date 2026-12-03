@@ -5,26 +5,23 @@ import java.util.List;
 import java.util.Queue;
 
 /**
- * The state and behaviour that every attraction in the park has in common,
- * whatever kind it is.
+ * Everything every attraction in the park has in common.
  *
- * <p>A ride and a show look very different to a visitor, but to the park they
- * share the same machinery: an identifier, a name, a waiting line, a record of
- * who has been served, the member of staff operating them, a limit on how many
- * visitors one cycle takes, and a count of the cycles run today. All of that is
- * written here once so that neither {@link Ride} nor {@link Show} has to repeat
- * it, and so that the park can hold both kinds through this one type.</p>
+ * <p>To a visitor a ride and a show are nothing alike. To the park they are the
+ * same shape: an ID, a name, a line to wait in, a list of who has been served,
+ * the operator, how many go through per cycle, and how many cycles have run.
+ * That is written once here so Ride and Show only add what actually differs,
+ * and so Park can hold both through the one type.</p>
  *
- * <p>The class is abstract on purpose. A "generic attraction" that is neither a
- * ride nor a show has no meaning in the park, so it cannot be instantiated;
- * every concrete subclass must say what kind of attraction it is and supply its
- * own rule for whether a cycle may run.</p>
+ * <p>The class is abstract. An attraction that is neither a ride nor a show
+ * does not exist, so it cannot be created; the subclasses have to name
+ * themselves and decide when a cycle is allowed.</p>
  *
- * <p>The waiting line is a {@link Queue} backed by a {@link LinkedList}: the
- * behaviour wanted is first in, first out with no fixed capacity. The history
- * is a {@link List} because the same visitor may legitimately be served more
- * than once and every visit has to be kept. Both are managed in Parts 3 and 4;
- * they are declared here because they are part of what every attraction is.</p>
+ * <p>The line is a {@link Queue} on a {@link LinkedList}: first in, first out,
+ * no size limit. The history is a {@link List} because the same visitor can be
+ * served more than once and each visit has to stay. Part 3 and Part 4 fill
+ * these in; the fields themselves belong to every attraction, so they start
+ * here.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0
@@ -354,10 +351,11 @@ public abstract class Attraction {
     }
 
     /**
-     * Puts a visitor back into the waiting line when a backup is loaded. The
-     * method is package-private on purpose: restoring is the storage class's
-     * job, and the rest of the program has no business adding to a line without
-     * the log message that {@link #addVisitorToLine(Visitor)} prints.
+     * Puts a visitor back into the waiting line when a backup is loaded. It is
+     * package-private on purpose. Restoring is ParkStorage's job, and the rest
+     * of the program should be joining a line through
+     * {@link #addVisitorToLine(Visitor)} so that the message still gets
+     * printed.
      *
      * @param visitor the visitor to put back
      */
@@ -388,18 +386,17 @@ public abstract class Attraction {
     // ------------------------------------------------------------------
 
     /**
-     * Runs one cycle of this attraction: takes the next visitors from the front
-     * of the waiting line, records them in the history and counts the cycle.
+     * Runs one cycle: take the next visitors off the front of the line, put them
+     * in the history, count the cycle.
      *
-     * <p>The sequence is the same for every kind of attraction, so it is
-     * written here once and marked {@code final}: a subclass cannot replace it
-     * and forget to record a visit. What the subclasses supply instead are the
-     * two decisions that genuinely differ — whether a cycle may run at all, and
-     * how to describe serving a visitor.</p>
+     * <p>That order is the same for every kind of attraction, so it is written
+     * once and marked {@code final}. A subclass cannot come along and replace it
+     * with a version that forgets to record a visit. What the subclasses do
+     * supply is the two things that really are different: whether a cycle is
+     * allowed right now, and how to word the serving of one visitor.</p>
      *
-     * @return how many visitors this cycle served, which is zero when the
-     *         attraction refused to run or when a show performed to an empty
-     *         house
+     * @return how many visitors were served, which is 0 when it refused to run
+     *         or when a show played to an empty house
      */
     public final int runCycle() {
         String refusal = checkReadiness();

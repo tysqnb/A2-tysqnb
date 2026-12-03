@@ -1,12 +1,10 @@
 /**
- * A show: the kind of attraction that performs whether or not anybody is
- * waiting.
+ * A show. It performs whether or not anybody is waiting.
  *
- * <p>A show shares all of the attraction machinery — identifier, name, waiting
- * line, history, operator — with a ride, and gets it from {@link Attraction}.
- * What it adds is what a performance has: how long it runs for, and the venue
- * it is staged in. A show is not inspectable: there is nothing mechanical on a
- * stage that a staff member has to shut down and check.</p>
+ * <p>Everything it shares with a ride comes from {@link Attraction}. What is
+ * added is what a performance needs: how long it runs and where it is staged.
+ * A show is not inspectable. There is nothing on a stage for staff to shut down
+ * and check, so the class does not implement the interface at all.</p>
  *
  * @author Zihao Wang (25259382)
  * @version 1.0
