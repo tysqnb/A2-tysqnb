@@ -4,6 +4,8 @@ PROG2004 Object Oriented Programming, Assessment 2.
 
 Zihao Wang (王子豪), student number 25259382.
 
+Unit assessor: Jing Sun.
+
 A theme park backbone. Staff run attractions, visitors queue for them, the
 attractions serve visitors in cycles, and the whole day can be written to a file
 and loaded back. Java only, and there is no interface: no menu, no login, so
