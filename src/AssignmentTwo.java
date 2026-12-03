@@ -4,6 +4,9 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Assessment 2 demonstration program for the PROG2004 theme park system.
@@ -49,6 +52,7 @@ public class AssignmentTwo {
         partFiveOperatingAnAttraction();
         partSixManagingThePark();
         partSevenBackupAndRestore();
+        partEightRunningThePark();
 
         System.out.println();
         System.out.println(DIVIDER);
@@ -548,6 +552,120 @@ public class AssignmentTwo {
             damaged.displaySummary();
             System.out.println("  the two readable visits survived, the bad lines did not stop the load");
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Part 8: running the park
+    // ------------------------------------------------------------------
+
+    /**
+     * Runs three attractions at the same time on a pool of worker threads,
+     * waits for all of them to finish, and then reports the single park-wide
+     * total of visitors served.
+     */
+    private static void partEightRunningThePark() {
+        printHeading("PART 8 - RUNNING THE PARK CONCURRENTLY");
+
+        Park park = new Park("Wonderland Gardens");
+        Ride thunderRun = new Ride("R101", "Thunder Run", 2, "Roller coaster", 120);
+        Ride riverCarousel = new Ride("R102", "River Carousel", 3, "Carousel", 90);
+        Show skyCircus = new Show("S201", "Sky Circus", 10, 45, "Big Top");
+
+        park.register(thunderRun);
+        park.register(riverCarousel);
+        park.register(skyCircus);
+
+        thunderRun.assignOperator(new Staff("311", "Nadia Rahman", 29, "Ride Operator"));
+        riverCarousel.assignOperator(new Staff("313", "Priya Nair", 22));
+        skyCircus.assignOperator(new Staff("312", "Tom Whitfield", 41, "Show Manager"));
+
+        // Enough visitors in each line for the cycles to have something to do.
+        for (int i = 0; i < 8; i++) {
+            thunderRun.addVisitorToLine(traveller(4100 + i));
+        }
+        for (int i = 0; i < 6; i++) {
+            riverCarousel.addVisitorToLine(traveller(4200 + i));
+        }
+        for (int i = 0; i < 5; i++) {
+            skyCircus.addVisitorToLine(traveller(4300 + i));
+        }
+
+        System.out.println("Before the concurrent run:");
+        for (Attraction attraction : park.getAttractions()) {
+            System.out.println("  " + attraction.getAttractionId() + " "
+                    + attraction.getName() + ": " + attraction.getWaitingCount()
+                    + " waiting, " + attraction.getHistoryCount() + " served");
+        }
+        printThinDivider();
+
+        int rideCycles = 4;
+        int carouselCycles = 3;
+        int showCycles = 3;
+
+        // Three workers, because three attractions are being run at once. The
+        // pool is given the work and is then shut down; from that moment it
+        // accepts nothing new and finishes what it already has.
+        ExecutorService pool = Executors.newFixedThreadPool(3);
+        long startedAt = System.currentTimeMillis();
+        try {
+            pool.submit(new AttractionRunner(park, thunderRun, rideCycles));
+            pool.submit(new AttractionRunner(park, riverCarousel, carouselCycles));
+            pool.submit(new AttractionRunner(park, skyCircus, showCycles));
+        } finally {
+            pool.shutdown();
+        }
+
+        try {
+            // The main thread has nothing else to do, so it waits here until
+            // every worker has finished, rather than reading the total early.
+            if (!pool.awaitTermination(30, TimeUnit.SECONDS)) {
+                System.out.println("[PARK] the attractions did not all finish in time");
+                pool.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            System.out.println("[PARK] interrupted while waiting for the attractions");
+            pool.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+        long elapsedMs = System.currentTimeMillis() - startedAt;
+
+        printThinDivider();
+        System.out.println("All attractions finished after about " + elapsedMs + " ms");
+        System.out.println("Park-wide total of visitors served: "
+                + park.getServedAcrossPark());
+
+        int seatsInHistories = 0;
+        for (Attraction attraction : park.getAttractions()) {
+            seatsInHistories += attraction.getHistoryCount();
+        }
+        System.out.println("The attractions' own histories add up to "
+                + seatsInHistories + " seat(s)");
+        System.out.println(park.getServedAcrossPark() == seatsInHistories
+                ? "  the shared total agrees with the histories, so no update was lost"
+                : "  the shared total does NOT agree, which is the race the "
+                        + "AtomicInteger exists to prevent");
+        printThinDivider();
+
+        park.displaySummary();
+        System.out.println();
+        System.out.println("Every runner added to the same AtomicInteger, so the");
+        System.out.println("three threads could not overwrite each other's updates.");
+    }
+
+    /**
+     * Builds a visitor for the concurrency demonstration, so the queues can be
+     * filled in a loop without repeating the constructor eight times.
+     *
+     * @param number the number used to build the visitor's identifier
+     * @return a visitor with that identifier and a generated name
+     */
+    private static Visitor traveller(int number) {
+        String[] names = {"Chloe Adams", "Marcus Bell", "Aisha Khan",
+            "Diego Ortiz", "Yuki Tanaka", "Elena Rossi", "Sam Okafor",
+            "Grace Lim"};
+        String name = names[number % names.length];
+        String ticket = number % 3 == 0 ? "Season Pass" : "Day Pass";
+        return new Visitor(String.valueOf(number), name, 12 + (number % 40), ticket);
     }
 
     // ------------------------------------------------------------------

@@ -4,6 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * The whole park: every attraction in it, and the totals management wants
@@ -37,6 +38,13 @@ public class Park {
 
     /** Every attraction in the park, keyed by its identifier. */
     private final Map<String, Attraction> attractions = new LinkedHashMap<>();
+
+    /**
+     * The single park-wide count of visitors served, kept up to date by every
+     * attraction as it runs. Atomic because Part 8 has several threads adding
+     * to it at once.
+     */
+    private final AtomicInteger servedAcrossPark = new AtomicInteger();
 
     /**
      * Creates a park with the default name.
@@ -208,5 +216,29 @@ public class Park {
      */
     public int size() {
         return attractions.size();
+    }
+
+    /**
+     * Adds to the park-wide total of visitors served. Several attractions call
+     * this at the same time from different threads, so the total is an
+     * {@link AtomicInteger}: its {@code addAndGet} is one indivisible step,
+     * whereas {@code total = total + seats} on a plain field is three steps
+     * that another thread can interrupt between the read and the write.
+     *
+     * @param seats how many visitors have just been served, which may be zero
+     */
+    public void addServed(int seats) {
+        if (seats > 0) {
+            servedAcrossPark.addAndGet(seats);
+        }
+    }
+
+    /**
+     * Returns the park-wide total of visitors served so far.
+     *
+     * @return the number of visitors served across every attraction
+     */
+    public int getServedAcrossPark() {
+        return servedAcrossPark.get();
     }
 }

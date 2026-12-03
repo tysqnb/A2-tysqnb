@@ -1,0 +1,565 @@
+﻿
+==============================================================================
+PART 1 - THE PARK'S PEOPLE
+==============================================================================
+Staff on duty:
+  Staff   ID 311 | Nadia Rahman | age 29 | Ride Operator
+  Staff   ID 312 | Tom Whitfield | age 41 | Safety Inspector
+  Staff   ID 313 | Priya Nair | age 22 | Attraction Attendant
+
+Visitors admitted:
+  Visitor ID 4001 | Chloe Adams | age 24 | ticket Day Pass
+  Visitor ID 4002 | Marcus Bell | age 31 | ticket Season Pass
+  Visitor ID 4003 | Aisha Khan | age 24 | ticket Family Pass
+  Visitor ID 4004 | Diego Ortiz | age 17 | ticket Day Pass
+  Visitor ID 4005 | Yuki Tanaka | age 42 | ticket Season Pass
+
+Visitors ordered by age (youngest first):
+  Diego Ortiz (age 17)
+  Aisha Khan (age 24)
+  Chloe Adams (age 24)
+  Marcus Bell (age 31)
+  Yuki Tanaka (age 42)
+
+Two visitor objects for the same person compare equal: true
+
+==============================================================================
+PART 2 - ATTRACTIONS, OPERATORS AND INSPECTIONS
+==============================================================================
+Attractions set up for today:
+  Ride R101 "Thunder Run" | max 4 per cycle | operator nobody | waiting 0 | served 0 | cycles 0 | Roller coaster | min height 120cm | open (last inspection: never inspected)
+  Ride R102 "River Carousel" | max 6 per cycle | operator nobody | waiting 0 | served 0 | cycles 0 | Carousel | min height 90cm | open (last inspection: never inspected)
+  Show S201 "Sky Circus" | max 20 per cycle | operator nobody | waiting 0 | served 0 | cycles 0 | 45 minutes | Big Top
+  Toilet F301 | North Gate | open (last inspection: never inspected)
+
+Operators:
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+[OPERATOR] Sky Circus is now operated by Nadia Rahman (Ride Operator)
+[OPERATOR] Nadia Rahman has been removed from Thunder Run
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+------------------------------------------------------------------------------
+Inspections:
+
+[INSPECTION] Tom Whitfield (Safety Inspector) begins the inspection of ride Thunder Run (R101)
+[INSPECTION] ride Thunder Run (R101) is now CLOSED while the inspection is under way
+[INSPECTION] status during the inspection: closed for inspection
+[INSPECTION] result recorded: passed
+[INSPECTION] ride Thunder Run (R101) is OPEN again
+[INSPECTION] Tom Whitfield finished with ride Thunder Run (R101) - open (last inspection: passed), closed=false
+------------------------------------------------------------------------------
+
+[INSPECTION] Tom Whitfield (Safety Inspector) begins the inspection of toilet block F301 (North Gate)
+[INSPECTION] toilet block F301 (North Gate) is now CLOSED while the inspection is under way
+[INSPECTION] status during the inspection: closed for inspection
+[INSPECTION] result recorded: passed, with a note about the soap dispensers
+[INSPECTION] toilet block F301 (North Gate) is OPEN again
+[INSPECTION] Tom Whitfield finished with toilet block F301 (North Gate) - open (last inspection: passed, with a note about the soap dispensers), closed=false
+------------------------------------------------------------------------------
+A show has nothing mechanical to inspect, so Show does not
+implement Inspectable and there is no inspection to call.
+------------------------------------------------------------------------------
+State after the inspections:
+  Ride R101 "Thunder Run" | max 4 per cycle | operator Nadia Rahman | waiting 0 | served 0 | cycles 0 | Roller coaster | min height 120cm | open (last inspection: passed)
+  Toilet F301 | North Gate | open (last inspection: passed, with a note about the soap dispensers)
+
+==============================================================================
+PART 3 - THE WAITING LINE
+==============================================================================
+Four visitors join the line for Thunder Run:
+[QUEUE] Chloe Adams (ID 4001) joined the line for Thunder Run - 1 waiting
+[QUEUE] Marcus Bell (ID 4002) joined the line for Thunder Run - 2 waiting
+[QUEUE] Aisha Khan (ID 4003) joined the line for Thunder Run - 3 waiting
+[QUEUE] Diego Ortiz (ID 4004) joined the line for Thunder Run - 4 waiting
+
+[QUEUE] waiting for Thunder Run (first in line is served first):
+  1. Chloe Adams (age 24, ID 4001)
+  2. Marcus Bell (age 31, ID 4002)
+  3. Aisha Khan (age 24, ID 4003)
+  4. Diego Ortiz (age 17, ID 4004)
+------------------------------------------------------------------------------
+The queue decides who is served next, not the park:
+[QUEUE] Chloe Adams (ID 4001) left the front of the line for Thunder Run - 3 still waiting
+  served next: Chloe Adams
+------------------------------------------------------------------------------
+[QUEUE] waiting for Thunder Run (first in line is served first):
+  1. Marcus Bell (age 31, ID 4002)
+  2. Aisha Khan (age 24, ID 4003)
+  3. Diego Ortiz (age 17, ID 4004)
+------------------------------------------------------------------------------
+Emptying the rest of the line:
+[QUEUE] Marcus Bell (ID 4002) left the front of the line for Thunder Run - 2 still waiting
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for Thunder Run - 1 still waiting
+[QUEUE] Diego Ortiz (ID 4004) left the front of the line for Thunder Run - 0 still waiting
+------------------------------------------------------------------------------
+[QUEUE] nobody is waiting for Thunder Run
+
+==============================================================================
+PART 4 - THE VISIT HISTORY
+==============================================================================
+Recording who Sky Circus has served:
+[HISTORY] Sky Circus recorded a visit by Aisha Khan (ID 4003) - 1 visit(s) recorded today
+[HISTORY] Sky Circus recorded a visit by Marcus Bell (ID 4002) - 2 visit(s) recorded today
+[HISTORY] Sky Circus recorded a visit by Chloe Adams (ID 4001) - 3 visit(s) recorded today
+[HISTORY] Sky Circus recorded a visit by Yuki Tanaka (ID 4005) - 4 visit(s) recorded today
+[HISTORY] Sky Circus recorded a visit by Chloe Adams (ID 4007) - 5 visit(s) recorded today
+[HISTORY] Sky Circus recorded a visit by Aisha Khan (ID 4003) - 6 visit(s) recorded today
+
+Has Marcus been served?
+[HISTORY] Marcus Bell appears in the history of Sky Circus
+
+Has a visitor who never came been served?
+[HISTORY] Nobody In Particular does not appear in the history of Sky Circus
+
+Number of visits recorded: 6
+------------------------------------------------------------------------------
+[HISTORY] everyone Sky Circus has served, in the order they were served:
+  1. Aisha Khan (age 24, ID 4003)
+  2. Marcus Bell (age 31, ID 4002)
+  3. Chloe Adams (age 24, ID 4001)
+  4. Yuki Tanaka (age 42, ID 4005)
+  5. Chloe Adams (age 52, ID 4007)
+  6. Aisha Khan (age 24, ID 4003)
+------------------------------------------------------------------------------
+[HISTORY] Sky Circus ordered by age (youngest first):
+  Aisha Khan (age 24)
+  Aisha Khan (age 24)
+  Chloe Adams (age 24)
+  Marcus Bell (age 31)
+  Yuki Tanaka (age 42)
+  Chloe Adams (age 52)
+------------------------------------------------------------------------------
+[HISTORY] Sky Circus ordered by name, then age:
+  Aisha Khan (age 24)
+  Aisha Khan (age 24)
+  Chloe Adams (age 24)
+  Chloe Adams (age 52)
+  Marcus Bell (age 31)
+  Yuki Tanaka (age 42)
+
+==============================================================================
+PART 5 - OPERATING AN ATTRACTION
+==============================================================================
+State before any cycles run:
+  Ride R101 "Thunder Run" | max 3 per cycle | operator nobody | waiting 0 | served 0 | cycles 0 | Roller coaster | min height 120cm | open (last inspection: never inspected)
+  Show S201 "Sky Circus" | max 4 per cycle | operator nobody | waiting 0 | served 0 | cycles 0 | 45 minutes | Big Top
+------------------------------------------------------------------------------
+A ride with no operator:
+[CYCLE] R101 "Thunder Run" refused to run: no operator has been assigned
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+A ride whose operator has just arrived, but nobody is waiting:
+[CYCLE] R101 "Thunder Run" refused to run: nobody is waiting
+------------------------------------------------------------------------------
+Five visitors join the line; the ride takes three per cycle:
+[QUEUE] Chloe Adams (ID 4001) joined the line for Thunder Run - 1 waiting
+[QUEUE] Marcus Bell (ID 4002) joined the line for Thunder Run - 2 waiting
+[QUEUE] Aisha Khan (ID 4003) joined the line for Thunder Run - 3 waiting
+[QUEUE] Diego Ortiz (ID 4004) joined the line for Thunder Run - 4 waiting
+[QUEUE] Yuki Tanaka (ID 4005) joined the line for Thunder Run - 5 waiting
+[QUEUE] waiting for Thunder Run (first in line is served first):
+  1. Chloe Adams (age 24, ID 4001)
+  2. Marcus Bell (age 31, ID 4002)
+  3. Aisha Khan (age 24, ID 4003)
+  4. Diego Ortiz (age 17, ID 4004)
+  5. Yuki Tanaka (age 42, ID 4005)
+------------------------------------------------------------------------------
+[QUEUE] Chloe Adams (ID 4001) left the front of the line for Thunder Run - 4 still waiting
+[HISTORY] Thunder Run recorded a visit by Chloe Adams (ID 4001) - 1 visit(s) recorded today
+[CYCLE] R101 dispatched Chloe Adams (ID 4001) on the roller coaster
+[QUEUE] Marcus Bell (ID 4002) left the front of the line for Thunder Run - 3 still waiting
+[HISTORY] Thunder Run recorded a visit by Marcus Bell (ID 4002) - 2 visit(s) recorded today
+[CYCLE] R101 dispatched Marcus Bell (ID 4002) on the roller coaster
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for Thunder Run - 2 still waiting
+[HISTORY] Thunder Run recorded a visit by Aisha Khan (ID 4003) - 3 visit(s) recorded today
+[CYCLE] R101 dispatched Aisha Khan (ID 4003) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 1 with 3 visitor(s) served
+[QUEUE] Diego Ortiz (ID 4004) left the front of the line for Thunder Run - 1 still waiting
+[HISTORY] Thunder Run recorded a visit by Diego Ortiz (ID 4004) - 4 visit(s) recorded today
+[CYCLE] R101 dispatched Diego Ortiz (ID 4004) on the roller coaster
+[QUEUE] Yuki Tanaka (ID 4005) left the front of the line for Thunder Run - 0 still waiting
+[HISTORY] Thunder Run recorded a visit by Yuki Tanaka (ID 4005) - 5 visit(s) recorded today
+[CYCLE] R101 dispatched Yuki Tanaka (ID 4005) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 2 with 2 visitor(s) served
+A third cycle is asked for, but the line is empty:
+[CYCLE] R101 "Thunder Run" refused to run: nobody is waiting
+------------------------------------------------------------------------------
+After the cycles:
+[QUEUE] nobody is waiting for Thunder Run
+[HISTORY] everyone Thunder Run has served, in the order they were served:
+  1. Chloe Adams (age 24, ID 4001)
+  2. Marcus Bell (age 31, ID 4002)
+  3. Aisha Khan (age 24, ID 4003)
+  4. Diego Ortiz (age 17, ID 4004)
+  5. Yuki Tanaka (age 42, ID 4005)
+  cycles run: 2
+------------------------------------------------------------------------------
+A visitor joins, then the ride is closed for a safety check:
+[QUEUE] Ravi Patel (ID 4010) joined the line for Thunder Run - 1 waiting
+[INSPECTION] ride Thunder Run (R101) is now CLOSED while the inspection is under way
+[CYCLE] R101 "Thunder Run" refused to run: it is closed for inspection
+[INSPECTION] result recorded: failed: brake sensor on car 2
+[INSPECTION] ride Thunder Run (R101) is OPEN again
+The ride is reopened, so the cycle can run:
+[QUEUE] Ravi Patel (ID 4010) left the front of the line for Thunder Run - 0 still waiting
+[HISTORY] Thunder Run recorded a visit by Ravi Patel (ID 4010) - 6 visit(s) recorded today
+[CYCLE] R101 dispatched Ravi Patel (ID 4010) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 3 with 1 visitor(s) served
+  cycles run: 3
+------------------------------------------------------------------------------
+The show follows a different rule:
+[CYCLE] S201 "Sky Circus" refused to run: no operator has been assigned
+[OPERATOR] Sky Circus is now operated by Tom Whitfield (Show Manager)
+The house is empty, but the performance goes ahead:
+[CYCLE] S201 "Sky Circus" performed to an empty house - cycle 1, 0 visitors served
+------------------------------------------------------------------------------
+Six visitors queue for the show, which admits four per performance:
+[QUEUE] Marcus Bell (ID 4002) joined the line for Sky Circus - 1 waiting
+[QUEUE] Aisha Khan (ID 4003) joined the line for Sky Circus - 2 waiting
+[QUEUE] Yuki Tanaka (ID 4005) joined the line for Sky Circus - 3 waiting
+[QUEUE] Elena Rossi (ID 4011) joined the line for Sky Circus - 4 waiting
+[QUEUE] Sam Okafor (ID 4012) joined the line for Sky Circus - 5 waiting
+[QUEUE] Grace Lim (ID 4013) joined the line for Sky Circus - 6 waiting
+[QUEUE] Marcus Bell (ID 4002) left the front of the line for Sky Circus - 5 still waiting
+[HISTORY] Sky Circus recorded a visit by Marcus Bell (ID 4002) - 1 visit(s) recorded today
+[CYCLE] S201 admitted Marcus Bell (ID 4002) to the performance in the Big Top
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for Sky Circus - 4 still waiting
+[HISTORY] Sky Circus recorded a visit by Aisha Khan (ID 4003) - 2 visit(s) recorded today
+[CYCLE] S201 admitted Aisha Khan (ID 4003) to the performance in the Big Top
+[QUEUE] Yuki Tanaka (ID 4005) left the front of the line for Sky Circus - 3 still waiting
+[HISTORY] Sky Circus recorded a visit by Yuki Tanaka (ID 4005) - 3 visit(s) recorded today
+[CYCLE] S201 admitted Yuki Tanaka (ID 4005) to the performance in the Big Top
+[QUEUE] Elena Rossi (ID 4011) left the front of the line for Sky Circus - 2 still waiting
+[HISTORY] Sky Circus recorded a visit by Elena Rossi (ID 4011) - 4 visit(s) recorded today
+[CYCLE] S201 admitted Elena Rossi (ID 4011) to the performance in the Big Top
+[CYCLE] S201 "Sky Circus" completed cycle 2 with 4 visitor(s) served
+[QUEUE] Sam Okafor (ID 4012) left the front of the line for Sky Circus - 1 still waiting
+[HISTORY] Sky Circus recorded a visit by Sam Okafor (ID 4012) - 5 visit(s) recorded today
+[CYCLE] S201 admitted Sam Okafor (ID 4012) to the performance in the Big Top
+[QUEUE] Grace Lim (ID 4013) left the front of the line for Sky Circus - 0 still waiting
+[HISTORY] Sky Circus recorded a visit by Grace Lim (ID 4013) - 6 visit(s) recorded today
+[CYCLE] S201 admitted Grace Lim (ID 4013) to the performance in the Big Top
+[CYCLE] S201 "Sky Circus" completed cycle 3 with 2 visitor(s) served
+------------------------------------------------------------------------------
+[HISTORY] everyone Sky Circus has served, in the order they were served:
+  1. Marcus Bell (age 31, ID 4002)
+  2. Aisha Khan (age 24, ID 4003)
+  3. Yuki Tanaka (age 42, ID 4005)
+  4. Elena Rossi (age 38, ID 4011)
+  5. Sam Okafor (age 9, ID 4012)
+  6. Grace Lim (age 27, ID 4013)
+  cycles run: 3
+  still waiting: 0
+------------------------------------------------------------------------------
+End of shift, so the ride gets its safety check:
+
+[INSPECTION] Ines Duarte (Safety Inspector) begins the inspection of ride Thunder Run (R101)
+[INSPECTION] ride Thunder Run (R101) is now CLOSED while the inspection is under way
+[INSPECTION] status during the inspection: closed for inspection
+[INSPECTION] result recorded: passed, back in service tomorrow
+[INSPECTION] ride Thunder Run (R101) is OPEN again
+[INSPECTION] Ines Duarte finished with ride Thunder Run (R101) - open (last inspection: passed, back in service tomorrow), closed=false
+
+==============================================================================
+PART 6 - MANAGING THE PARK
+==============================================================================
+Registering the park's attractions:
+[PARK] registered Ride R101 "Thunder Run"
+[PARK] registered Ride R102 "River Carousel"
+[PARK] registered Show S201 "Sky Circus"
+Registering the same ride a second time:
+[PARK] cannot register Thunder Run: identifier R101 already belongs to Thunder Run
+------------------------------------------------------------------------------
+Looking an attraction up by its identifier:
+[PARK] S201 is Show "Sky Circus"
+  found: Show S201 "Sky Circus" | max 10 per cycle | operator nobody | waiting 0 | served 0 | cycles 0 | 45 minutes | Big Top
+[PARK] no attraction has the identifier R999
+------------------------------------------------------------------------------
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+[QUEUE] Chloe Adams (ID 4001) joined the line for Thunder Run - 1 waiting
+[QUEUE] Aisha Khan (ID 4003) joined the line for Thunder Run - 2 waiting
+[QUEUE] Marcus Bell (ID 4002) joined the line for Thunder Run - 3 waiting
+[QUEUE] Chloe Adams (ID 4001) left the front of the line for Thunder Run - 2 still waiting
+[HISTORY] Thunder Run recorded a visit by Chloe Adams (ID 4001) - 1 visit(s) recorded today
+[CYCLE] R101 dispatched Chloe Adams (ID 4001) on the roller coaster
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for Thunder Run - 1 still waiting
+[HISTORY] Thunder Run recorded a visit by Aisha Khan (ID 4003) - 2 visit(s) recorded today
+[CYCLE] R101 dispatched Aisha Khan (ID 4003) on the roller coaster
+[QUEUE] Marcus Bell (ID 4002) left the front of the line for Thunder Run - 0 still waiting
+[HISTORY] Thunder Run recorded a visit by Marcus Bell (ID 4002) - 3 visit(s) recorded today
+[CYCLE] R101 dispatched Marcus Bell (ID 4002) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 1 with 3 visitor(s) served
+[OPERATOR] River Carousel is now operated by Nadia Rahman (Ride Operator)
+[QUEUE] Aisha Khan (ID 4003) joined the line for River Carousel - 1 waiting
+[QUEUE] Chloe Adams (ID 4001) joined the line for River Carousel - 2 waiting
+[QUEUE] Yuki Tanaka (ID 4005) joined the line for River Carousel - 3 waiting
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for River Carousel - 2 still waiting
+[HISTORY] River Carousel recorded a visit by Aisha Khan (ID 4003) - 1 visit(s) recorded today
+[CYCLE] R102 dispatched Aisha Khan (ID 4003) on the carousel
+[QUEUE] Chloe Adams (ID 4001) left the front of the line for River Carousel - 1 still waiting
+[HISTORY] River Carousel recorded a visit by Chloe Adams (ID 4001) - 2 visit(s) recorded today
+[CYCLE] R102 dispatched Chloe Adams (ID 4001) on the carousel
+[QUEUE] Yuki Tanaka (ID 4005) left the front of the line for River Carousel - 0 still waiting
+[HISTORY] River Carousel recorded a visit by Yuki Tanaka (ID 4005) - 3 visit(s) recorded today
+[CYCLE] R102 dispatched Yuki Tanaka (ID 4005) on the carousel
+[CYCLE] R102 "River Carousel" completed cycle 1 with 3 visitor(s) served
+[OPERATOR] Sky Circus is now operated by Tom Whitfield (Show Manager)
+[QUEUE] Chloe Adams (ID 4001) joined the line for Sky Circus - 1 waiting
+[QUEUE] Yuki Tanaka (ID 4005) joined the line for Sky Circus - 2 waiting
+[QUEUE] Chloe Adams (ID 4001) left the front of the line for Sky Circus - 1 still waiting
+[HISTORY] Sky Circus recorded a visit by Chloe Adams (ID 4001) - 1 visit(s) recorded today
+[CYCLE] S201 admitted Chloe Adams (ID 4001) to the performance in the Big Top
+[QUEUE] Yuki Tanaka (ID 4005) left the front of the line for Sky Circus - 0 still waiting
+[HISTORY] Sky Circus recorded a visit by Yuki Tanaka (ID 4005) - 2 visit(s) recorded today
+[CYCLE] S201 admitted Yuki Tanaka (ID 4005) to the performance in the Big Top
+[CYCLE] S201 "Sky Circus" completed cycle 1 with 2 visitor(s) served
+------------------------------------------------------------------------------
+Seats served, attraction by attraction:
+  R101 Thunder Run: 3 seat(s)
+  R102 River Carousel: 3 seat(s)
+  S201 Sky Circus: 2 seat(s)
+
+[PARK] R101 is Ride "Thunder Run"
+Seats served at R101 by a single lookup: 3
+Seats served across the park: 8
+Distinct visitors the park admitted: 4
+  (Chloe and Aisha each went to two attractions, so the
+   number of people is smaller than the number of seats)
+------------------------------------------------------------------------------
+
+[PARK] summary for Wonderland Gardens
+[PARK] seats served in Wonderland Gardens:
+  R101 Thunder Run: 3 seat(s), 0 still waiting
+  R102 River Carousel: 3 seat(s), 0 still waiting
+  S201 Sky Circus: 2 seat(s), 0 still waiting
+[PARK] distinct visitors admitted today: 4
+
+By the way: 3 attractions are registered.
+
+==============================================================================
+PART 7 - BACKING UP AND RESTORING THE PARK
+==============================================================================
+[PARK] registered Ride R101 "Thunder Run"
+[PARK] registered Show S201 "Sky Circus"
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+[OPERATOR] Sky Circus is now operated by Tom Whitfield (Show Manager)
+[QUEUE] Chloe Adams (ID 4001) joined the line for Thunder Run - 1 waiting
+[QUEUE] Marcus Bell (ID 4002) joined the line for Thunder Run - 2 waiting
+[QUEUE] Aisha Khan (ID 4003) joined the line for Thunder Run - 3 waiting
+[QUEUE] Diego Ortiz (ID 4004) joined the line for Thunder Run - 4 waiting
+[QUEUE] Yuki Tanaka (ID 4005) joined the line for Thunder Run - 5 waiting
+[QUEUE] Chloe Adams (ID 4001) left the front of the line for Thunder Run - 4 still waiting
+[HISTORY] Thunder Run recorded a visit by Chloe Adams (ID 4001) - 1 visit(s) recorded today
+[CYCLE] R101 dispatched Chloe Adams (ID 4001) on the roller coaster
+[QUEUE] Marcus Bell (ID 4002) left the front of the line for Thunder Run - 3 still waiting
+[HISTORY] Thunder Run recorded a visit by Marcus Bell (ID 4002) - 2 visit(s) recorded today
+[CYCLE] R101 dispatched Marcus Bell (ID 4002) on the roller coaster
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for Thunder Run - 2 still waiting
+[HISTORY] Thunder Run recorded a visit by Aisha Khan (ID 4003) - 3 visit(s) recorded today
+[CYCLE] R101 dispatched Aisha Khan (ID 4003) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 1 with 3 visitor(s) served
+[QUEUE] Diego Ortiz (ID 4004) left the front of the line for Thunder Run - 1 still waiting
+[HISTORY] Thunder Run recorded a visit by Diego Ortiz (ID 4004) - 4 visit(s) recorded today
+[CYCLE] R101 dispatched Diego Ortiz (ID 4004) on the roller coaster
+[QUEUE] Yuki Tanaka (ID 4005) left the front of the line for Thunder Run - 0 still waiting
+[HISTORY] Thunder Run recorded a visit by Yuki Tanaka (ID 4005) - 5 visit(s) recorded today
+[CYCLE] R101 dispatched Yuki Tanaka (ID 4005) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 2 with 2 visitor(s) served
+[QUEUE] Elena Rossi (ID 4006) joined the line for Thunder Run - 1 waiting
+[QUEUE] Sam Okafor (ID 4007) joined the line for Thunder Run - 2 waiting
+[QUEUE] Marcus Bell (ID 4002) joined the line for Sky Circus - 1 waiting
+[QUEUE] Aisha Khan (ID 4003) joined the line for Sky Circus - 2 waiting
+[QUEUE] Grace Lim (ID 4010) joined the line for Sky Circus - 3 waiting
+[QUEUE] Marcus Bell (ID 4002) left the front of the line for Sky Circus - 2 still waiting
+[HISTORY] Sky Circus recorded a visit by Marcus Bell (ID 4002) - 1 visit(s) recorded today
+[CYCLE] S201 admitted Marcus Bell (ID 4002) to the performance in the Big Top
+[QUEUE] Aisha Khan (ID 4003) left the front of the line for Sky Circus - 1 still waiting
+[HISTORY] Sky Circus recorded a visit by Aisha Khan (ID 4003) - 2 visit(s) recorded today
+[CYCLE] S201 admitted Aisha Khan (ID 4003) to the performance in the Big Top
+[QUEUE] Grace Lim (ID 4010) left the front of the line for Sky Circus - 0 still waiting
+[HISTORY] Sky Circus recorded a visit by Grace Lim (ID 4010) - 3 visit(s) recorded today
+[CYCLE] S201 admitted Grace Lim (ID 4010) to the performance in the Big Top
+[CYCLE] S201 "Sky Circus" completed cycle 1 with 3 visitor(s) served
+[QUEUE] Ravi Patel (ID 4011) joined the line for Sky Circus - 1 waiting
+The park before the backup:
+
+[PARK] summary for Wonderland Gardens
+[PARK] seats served in Wonderland Gardens:
+  R101 Thunder Run: 5 seat(s), 2 still waiting
+  S201 Sky Circus: 3 seat(s), 1 still waiting
+[PARK] distinct visitors admitted today: 6
+
+  Ride R101 "Thunder Run" | max 3 per cycle | operator Nadia Rahman | waiting 2 | served 5 | cycles 2 | Roller coaster | min height 120cm | open (last inspection: never inspected)
+  Show S201 "Sky Circus" | max 10 per cycle | operator Tom Whitfield | waiting 1 | served 3 | cycles 1 | 45 minutes | Big Top
+------------------------------------------------------------------------------
+Saving the park to data/park-backup.txt:
+[STORAGE] saved Wonderland Gardens with 2 attraction(s) to data\park-backup.txt
+------------------------------------------------------------------------------
+Loading that file into a fresh park:
+[PARK] registered Ride R101 "Thunder Run"
+[PARK] registered Show S201 "Sky Circus"
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+[OPERATOR] Sky Circus is now operated by Tom Whitfield (Show Manager)
+[STORAGE] restored Wonderland Gardens from data\park-backup.txt: 2 attraction(s), 2 operator assignment(s), 3 waiting visitor(s) and 8 recorded visit(s)
+------------------------------------------------------------------------------
+Comparing the two parks:
+  same  R101: operator Nadia Rahman | waiting 2 [Elena Rossi, Sam Okafor] | history 5 [Chloe Adams, Marcus Bell, Aisha Khan, Diego Ortiz, Yuki Tanaka] | cycles 2
+  same  S201: operator Tom Whitfield | waiting 1 [Ravi Patel] | history 3 [Marcus Bell, Aisha Khan, Grace Lim] | cycles 1
+  distinct visitors: 6 before, 6 after
+  every attraction came back exactly as it was saved
+------------------------------------------------------------------------------
+Restoring from a file that is not there:
+[STORAGE] there is no backup at data\no-such-backup.txt, so there is nothing to restore
+  the load returned null, and the program carried on
+------------------------------------------------------------------------------
+Restoring from a damaged file:
+  wrote a deliberately damaged file to data/damaged-backup.txt
+[PARK] registered Ride R101 "Thunder Run"
+[STORAGE] line 4 skipped (For input string: "six")
+[STORAGE] line 5 skipped (a show record needs 8 values, got 6)
+[STORAGE] line 6 skipped (For input string: "not-a-number")
+[STORAGE] line 7 skipped (no attraction has the identifier R999)
+[STORAGE] restored Damaged Park from data\damaged-backup.txt: 1 attraction(s), 0 operator assignment(s), 0 waiting visitor(s) and 2 recorded visit(s)
+[STORAGE] 4 line(s) could not be read and were skipped; everything else was restored
+
+
+[PARK] summary for Damaged Park
+[PARK] seats served in Damaged Park:
+  R101 Thunder Run: 2 seat(s), 0 still waiting
+[PARK] distinct visitors admitted today: 2
+  the two readable visits survived, the bad lines did not stop the load
+
+==============================================================================
+PART 8 - RUNNING THE PARK CONCURRENTLY
+==============================================================================
+[PARK] registered Ride R101 "Thunder Run"
+[PARK] registered Ride R102 "River Carousel"
+[PARK] registered Show S201 "Sky Circus"
+[OPERATOR] Thunder Run is now operated by Nadia Rahman (Ride Operator)
+[OPERATOR] River Carousel is now operated by Priya Nair (Attraction Attendant)
+[OPERATOR] Sky Circus is now operated by Tom Whitfield (Show Manager)
+[QUEUE] Yuki Tanaka (ID 4100) joined the line for Thunder Run - 1 waiting
+[QUEUE] Elena Rossi (ID 4101) joined the line for Thunder Run - 2 waiting
+[QUEUE] Sam Okafor (ID 4102) joined the line for Thunder Run - 3 waiting
+[QUEUE] Grace Lim (ID 4103) joined the line for Thunder Run - 4 waiting
+[QUEUE] Chloe Adams (ID 4104) joined the line for Thunder Run - 5 waiting
+[QUEUE] Marcus Bell (ID 4105) joined the line for Thunder Run - 6 waiting
+[QUEUE] Aisha Khan (ID 4106) joined the line for Thunder Run - 7 waiting
+[QUEUE] Diego Ortiz (ID 4107) joined the line for Thunder Run - 8 waiting
+[QUEUE] Chloe Adams (ID 4200) joined the line for River Carousel - 1 waiting
+[QUEUE] Marcus Bell (ID 4201) joined the line for River Carousel - 2 waiting
+[QUEUE] Aisha Khan (ID 4202) joined the line for River Carousel - 3 waiting
+[QUEUE] Diego Ortiz (ID 4203) joined the line for River Carousel - 4 waiting
+[QUEUE] Yuki Tanaka (ID 4204) joined the line for River Carousel - 5 waiting
+[QUEUE] Elena Rossi (ID 4205) joined the line for River Carousel - 6 waiting
+[QUEUE] Yuki Tanaka (ID 4300) joined the line for Sky Circus - 1 waiting
+[QUEUE] Elena Rossi (ID 4301) joined the line for Sky Circus - 2 waiting
+[QUEUE] Sam Okafor (ID 4302) joined the line for Sky Circus - 3 waiting
+[QUEUE] Grace Lim (ID 4303) joined the line for Sky Circus - 4 waiting
+[QUEUE] Chloe Adams (ID 4304) joined the line for Sky Circus - 5 waiting
+Before the concurrent run:
+  R101 Thunder Run: 8 waiting, 0 served
+  R102 River Carousel: 6 waiting, 0 served
+  S201 Sky Circus: 5 waiting, 0 served
+------------------------------------------------------------------------------
+[RUNNER] pool-1-thread-3 starts S201 for 3 cycle(s)
+[RUNNER] pool-1-thread-2 starts R102 for 3 cycle(s)
+[QUEUE] Chloe Adams (ID 4200) left the front of the line for River Carousel - 5 still waiting
+[HISTORY] River Carousel recorded a visit by Chloe Adams (ID 4200) - 1 visit(s) recorded today
+[RUNNER] pool-1-thread-1 starts R101 for 4 cycle(s)
+[QUEUE] Yuki Tanaka (ID 4100) left the front of the line for Thunder Run - 7 still waiting
+[QUEUE] Yuki Tanaka (ID 4300) left the front of the line for Sky Circus - 4 still waiting
+[HISTORY] Sky Circus recorded a visit by Yuki Tanaka (ID 4300) - 1 visit(s) recorded today
+[CYCLE] R102 dispatched Chloe Adams (ID 4200) on the carousel
+[HISTORY] Thunder Run recorded a visit by Yuki Tanaka (ID 4100) - 1 visit(s) recorded today
+[CYCLE] R101 dispatched Yuki Tanaka (ID 4100) on the roller coaster
+[CYCLE] S201 admitted Yuki Tanaka (ID 4300) to the performance in the Big Top
+[QUEUE] Marcus Bell (ID 4201) left the front of the line for River Carousel - 4 still waiting
+[HISTORY] River Carousel recorded a visit by Marcus Bell (ID 4201) - 2 visit(s) recorded today
+[QUEUE] Elena Rossi (ID 4101) left the front of the line for Thunder Run - 6 still waiting
+[CYCLE] R102 dispatched Marcus Bell (ID 4201) on the carousel
+[QUEUE] Elena Rossi (ID 4301) left the front of the line for Sky Circus - 3 still waiting
+[HISTORY] Sky Circus recorded a visit by Elena Rossi (ID 4301) - 2 visit(s) recorded today
+[CYCLE] S201 admitted Elena Rossi (ID 4301) to the performance in the Big Top
+[QUEUE] Sam Okafor (ID 4302) left the front of the line for Sky Circus - 2 still waiting
+[HISTORY] Sky Circus recorded a visit by Sam Okafor (ID 4302) - 3 visit(s) recorded today
+[CYCLE] S201 admitted Sam Okafor (ID 4302) to the performance in the Big Top
+[QUEUE] Grace Lim (ID 4303) left the front of the line for Sky Circus - 1 still waiting
+[HISTORY] Thunder Run recorded a visit by Elena Rossi (ID 4101) - 2 visit(s) recorded today
+[QUEUE] Aisha Khan (ID 4202) left the front of the line for River Carousel - 3 still waiting
+[HISTORY] Sky Circus recorded a visit by Grace Lim (ID 4303) - 4 visit(s) recorded today
+[CYCLE] S201 admitted Grace Lim (ID 4303) to the performance in the Big Top
+[QUEUE] Chloe Adams (ID 4304) left the front of the line for Sky Circus - 0 still waiting
+[CYCLE] R101 dispatched Elena Rossi (ID 4101) on the roller coaster
+[HISTORY] River Carousel recorded a visit by Aisha Khan (ID 4202) - 3 visit(s) recorded today
+[HISTORY] Sky Circus recorded a visit by Chloe Adams (ID 4304) - 5 visit(s) recorded today
+[CYCLE] S201 admitted Chloe Adams (ID 4304) to the performance in the Big Top
+[CYCLE] R101 "Thunder Run" completed cycle 1 with 2 visitor(s) served
+[CYCLE] R102 dispatched Aisha Khan (ID 4202) on the carousel
+[CYCLE] R102 "River Carousel" completed cycle 1 with 3 visitor(s) served
+[CYCLE] S201 "Sky Circus" completed cycle 1 with 5 visitor(s) served
+[RUNNER] pool-1-thread-2 finished cycle 1 of R102 with 3 visitor(s); park total is now 5
+[RUNNER] pool-1-thread-1 finished cycle 1 of R101 with 2 visitor(s); park total is now 2
+[QUEUE] Diego Ortiz (ID 4203) left the front of the line for River Carousel - 2 still waiting
+[HISTORY] River Carousel recorded a visit by Diego Ortiz (ID 4203) - 4 visit(s) recorded today
+[RUNNER] pool-1-thread-3 finished cycle 1 of S201 with 5 visitor(s); park total is now 10
+[CYCLE] R102 dispatched Diego Ortiz (ID 4203) on the carousel
+[QUEUE] Sam Okafor (ID 4102) left the front of the line for Thunder Run - 5 still waiting
+[CYCLE] S201 "Sky Circus" performed to an empty house - cycle 2, 0 visitors served
+[QUEUE] Yuki Tanaka (ID 4204) left the front of the line for River Carousel - 1 still waiting
+[HISTORY] Thunder Run recorded a visit by Sam Okafor (ID 4102) - 3 visit(s) recorded today
+[RUNNER] pool-1-thread-3 finished cycle 2 of S201 with 0 visitor(s); park total is now 10
+[CYCLE] S201 "Sky Circus" performed to an empty house - cycle 3, 0 visitors served
+[RUNNER] pool-1-thread-3 finished cycle 3 of S201 with 0 visitor(s); park total is now 10
+[HISTORY] River Carousel recorded a visit by Yuki Tanaka (ID 4204) - 5 visit(s) recorded today
+[CYCLE] R102 dispatched Yuki Tanaka (ID 4204) on the carousel
+[QUEUE] Elena Rossi (ID 4205) left the front of the line for River Carousel - 0 still waiting
+[HISTORY] River Carousel recorded a visit by Elena Rossi (ID 4205) - 6 visit(s) recorded today
+[CYCLE] R101 dispatched Sam Okafor (ID 4102) on the roller coaster
+[RUNNER] pool-1-thread-3 is done with S201: 5 visitor(s) in 3 cycle(s)
+[CYCLE] R102 dispatched Elena Rossi (ID 4205) on the carousel
+[CYCLE] R102 "River Carousel" completed cycle 2 with 3 visitor(s) served
+[QUEUE] Grace Lim (ID 4103) left the front of the line for Thunder Run - 4 still waiting
+[HISTORY] Thunder Run recorded a visit by Grace Lim (ID 4103) - 4 visit(s) recorded today
+[RUNNER] pool-1-thread-2 finished cycle 2 of R102 with 3 visitor(s); park total is now 13
+[CYCLE] R101 dispatched Grace Lim (ID 4103) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 2 with 2 visitor(s) served
+[CYCLE] R102 "River Carousel" refused to run: nobody is waiting
+[RUNNER] pool-1-thread-2 finished cycle 3 of R102 with 0 visitor(s); park total is now 15
+[RUNNER] pool-1-thread-2 is done with R102: 6 visitor(s) in 3 cycle(s)
+[RUNNER] pool-1-thread-1 finished cycle 2 of R101 with 2 visitor(s); park total is now 15
+[QUEUE] Chloe Adams (ID 4104) left the front of the line for Thunder Run - 3 still waiting
+[HISTORY] Thunder Run recorded a visit by Chloe Adams (ID 4104) - 5 visit(s) recorded today
+[CYCLE] R101 dispatched Chloe Adams (ID 4104) on the roller coaster
+[QUEUE] Marcus Bell (ID 4105) left the front of the line for Thunder Run - 2 still waiting
+[HISTORY] Thunder Run recorded a visit by Marcus Bell (ID 4105) - 6 visit(s) recorded today
+[CYCLE] R101 dispatched Marcus Bell (ID 4105) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 3 with 2 visitor(s) served
+[RUNNER] pool-1-thread-1 finished cycle 3 of R101 with 2 visitor(s); park total is now 17
+[QUEUE] Aisha Khan (ID 4106) left the front of the line for Thunder Run - 1 still waiting
+[HISTORY] Thunder Run recorded a visit by Aisha Khan (ID 4106) - 7 visit(s) recorded today
+[CYCLE] R101 dispatched Aisha Khan (ID 4106) on the roller coaster
+[QUEUE] Diego Ortiz (ID 4107) left the front of the line for Thunder Run - 0 still waiting
+[HISTORY] Thunder Run recorded a visit by Diego Ortiz (ID 4107) - 8 visit(s) recorded today
+[CYCLE] R101 dispatched Diego Ortiz (ID 4107) on the roller coaster
+[CYCLE] R101 "Thunder Run" completed cycle 4 with 2 visitor(s) served
+[RUNNER] pool-1-thread-1 finished cycle 4 of R101 with 2 visitor(s); park total is now 19
+[RUNNER] pool-1-thread-1 is done with R101: 8 visitor(s) in 4 cycle(s)
+------------------------------------------------------------------------------
+All attractions finished after about 6 ms
+Park-wide total of visitors served: 19
+The attractions' own histories add up to 19 seat(s)
+  the shared total agrees with the histories, so no update was lost
+------------------------------------------------------------------------------
+
+[PARK] summary for Wonderland Gardens
+[PARK] seats served in Wonderland Gardens:
+  R101 Thunder Run: 8 seat(s), 0 still waiting
+  R102 River Carousel: 6 seat(s), 0 still waiting
+  S201 Sky Circus: 5 seat(s), 0 still waiting
+[PARK] distinct visitors admitted today: 19
+
+Every runner added to the same AtomicInteger, so the
+three threads could not overwrite each other's updates.
+
+==============================================================================
+END OF DEMONSTRATION
+==============================================================================
