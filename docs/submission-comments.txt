@@ -4,13 +4,13 @@ Paste this into the MySCU comment box.
 
 To: Jing Sun (unit assessor)
 
-Zihao Wang (王子豪), student number 25259382
+Zihao Wang, student number 25259382
 
 GitHub repository: https://github.com/tysqnb/A2-tysqnb
 
 Video walkthrough: https://scuonline-my.sharepoint.com/:v:/g/personal/z_wang_105_student_scu_edu_au/IQAE2RPv1n9iRrw4WYcHdRmPARF6cMPOGpoxgcOuThjk7Ak?e=HpS4ly
 
-WakaTime report: attached as A2-25259382-WakaTime.png
+WakaTime report: [A2-25259382-WakaTime.png - to be attached]
 
 GenAI declaration: I acknowledge that I have used Generative AI tools to
 complete this assessment in accordance with the conditions outlined in the

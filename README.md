@@ -2,7 +2,7 @@
 
 PROG2004 Object Oriented Programming, Assessment 2.
 
-Zihao Wang (王子豪), student number 25259382.
+Zihao Wang, student number 25259382.
 
 Unit assessor: Jing Sun.
 
