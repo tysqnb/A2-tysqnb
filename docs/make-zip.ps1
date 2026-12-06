@@ -1,4 +1,4 @@
-# Rebuilds A2-25259382.zip from this project, one level up from the project
+# Rebuilds A2-zwang105.zip from this project, one level up from the project
 # folder. The brief wants the whole project, source included, but not the
 # build output, the git history or the backup files the program writes.
 #
@@ -7,8 +7,8 @@
 $ErrorActionPreference = "Stop"
 
 $project = Split-Path -Parent $PSScriptRoot
-$name = "A2-tysqnb"
-$zip = Join-Path (Split-Path -Parent $project) "A2-25259382.zip"
+$name = "A2-zwang105"
+$zip = Join-Path (Split-Path -Parent $project) "A2-zwang105.zip"
 
 if (Test-Path $zip) { Remove-Item $zip -Force }
 
