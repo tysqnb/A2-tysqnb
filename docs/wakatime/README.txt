@@ -18,10 +18,6 @@ total: the project page's range picker is a premium feature, so it stays on
 the default seven-day window and the 28th-30th November fall outside it. The
 number that matters is the "total" badge in the top right.
 
-The project name in WakaTime comes from the heartbeat's project field, and the
-editor reads VS Code; both are set by the session script in the planning
-folder:
+The picture is the WakaTime project page, unedited, so the marker can open the
+same page and see the same figures.
 
-    D:\Administrator\Documents\prog2004_a2\wakatime\session-a2.ps1
-
-Do not edit the image; the marker can open the same page.
