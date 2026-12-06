@@ -118,5 +118,12 @@ walk into the middle of.
 
 ## GenAI
 
-See `docs/genai-declaration.txt`. The same statement goes in the assessment
-comments, which is where the brief asks for it.
+This assessment is GenAI Level 2. The declaration submitted in the assessment
+comments, and copied in `docs/genai-declaration.txt`:
+
+> I acknowledge that I have used Generative AI tools to complete this
+> assessment in accordance with the conditions outlined in the Assessment
+> Brief. I used DeepSeek Harness to research design ideas for the class
+> structure, to assist my learning of the collection and concurrency classes
+> covered in Modules 3–6, and to assist with debugging compile-time and
+> runtime errors in my program.

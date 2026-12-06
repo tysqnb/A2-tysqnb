@@ -14,24 +14,7 @@ WakaTime report: attached as A2-25259382-WakaTime.png
 
 GenAI declaration: I acknowledge that I have used Generative AI tools to
 complete this assessment in accordance with the conditions outlined in the
-Assessment Brief. I used [tool name(s)] to [say what you actually used it for].
-
----
-
-Notes for me, not for the comment box:
-
-- The repository is private. Invite Jing Sun and the unit assessor as
-  collaborators (Settings -> Collaborators), or they open a 404. If either of
-  them has a GitHub username, send that instead of just a name.
-- GenAI declaration: swap in the tool actually used and drop any clause that is
-  not literally true. Level 2 allows research, learning and debugging, and not
-  writing the code, the comments or the video, so do not describe it as any of
-  those three.
-- Naming: everything is A2-25259382, from the student number. The brief says
-  A2-username, where username is the MySCU login (their example is
-  A2-lfolkman). The OneDrive path in A1 suggested the login is z_wang_105. If
-  MySCU shows that as the login, rename the zip and the WakaTime file too.
-- Rebuild the zip after any change in docs/, or the uploaded copy will not match
-  this folder.
-- WakaTime: only a screenshot of the A2-tysqnb project page goes in. A dashboard
-  export of some other project is not a record of this work.
+Assessment Brief. I used DeepSeek Harness to research design ideas for the
+class structure, to assist my learning of the collection and concurrency
+classes covered in Modules 3-6, and to assist with debugging compile-time
+and runtime errors in my program.
